@@ -51,12 +51,12 @@ GitHub Pages.
 2. **Sitemaps** → enviar `https://hormoniosenutrientes.com.br/sitemap.xml`.
 3. **Indexação → Páginas → "Excluída pela tag noindex"** → *Validar correção*.
 
-## Fora do site (o que mais pesa na busca local)
+## Fora do site
 
-1. **Perfil da Empresa no Google** do consultório de Praia Grande: corrigir o nome do perfil,
-   categorias (Endocrinologista, Nutrólogo), telefone, horário, e colocar o site no campo
-   "Website". Avaliar criar o perfil de profissional nos endereços de Santos.
-2. Colocar `https://hormoniosenutrientes.com.br/` na bio do Instagram e nos perfis da
-   Doctoralia, LinkedIn e demais diretórios, sempre com os mesmos telefones e endereços do site.
-3. Depois que os perfis estiverem certos, incluir os endereços deles em `sameAs`
+1. Colocar `https://hormoniosenutrientes.com.br/` na bio do Instagram e nos perfis em
+   diretórios médicos e no LinkedIn, sempre com os mesmos telefones e endereços do site.
+2. Depois que os perfis estiverem certos, incluir os endereços deles em `sameAs`
    (`tools/build.py`, função `node_person`).
+
+**Google Maps fica fora do roteiro:** em 28/11/2026 o Dr. David decidiu não ter Perfil da
+Empresa no Google. Não criar, editar nem sugerir perfil lá.

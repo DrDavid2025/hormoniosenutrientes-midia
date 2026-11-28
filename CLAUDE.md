@@ -31,7 +31,9 @@ explique o que foi feito em linguagem simples e entregue tudo pronto.
   promoções, sem nomes comerciais de medicamentos; CRM-SP e RQEs aparecem em todas as páginas.
   Texto médico novo precisa da aprovação do Dr. David antes de ir ao ar — avise o que é novo.
 - **Dados de contato** (telefones, endereços, CEPs, mensagens do WhatsApp) ficam só em
-  `src/site.json`. Devem ser idênticos aos do Perfil da Empresa no Google.
+  `src/site.json`. Devem ser idênticos aos dos outros perfis públicos dele (ex.: Instagram).
+- **Google Maps**: em 28/11/2026 o Dr. David decidiu não ter Perfil da Empresa no Google.
+  Não criar, editar nem sugerir perfil no Google Maps.
 
 ## Aparência
 
