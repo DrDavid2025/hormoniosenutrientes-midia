@@ -1,0 +1,59 @@
+{% extends 'layout.j2' %}
+{% block content %}
+ <section class="section-pad overflow-hidden">
+  <div class="shell">
+   {{ m.breadcrumb('Telemedicina') }}
+   <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
+    <div>
+     <p class="eyebrow mb-5">Consulta on-line · Todo o Brasil</p>
+     <h1 class="mb-7 text-[#2C3A66]">Endocrinologista e Nutrólogo por telemedicina</h1>
+     <p class="mb-8 max-w-[39rem]">Sou o Dr. David Brito Jr. Atendo por vídeo pacientes de todo o Brasil, com a mesma avaliação individualizada. Você pode enviar seus exames antes da consulta e, quando indicada, a receita digital é válida em todo o país.</p>
+     <div class="hero-actions flex flex-wrap gap-3">
+      {{ m.wa_button('telemedicina', 'Agendar on-line', icon=true) }}<a class="button button-outline" href="#como-funciona">Como funciona</a>
+     </div>
+    </div>
+    <div class="relative">
+     <div class="aspect-[4/4.5] overflow-hidden rounded-[2rem] bg-[#E6DED3]">
+      {{ m.picture('dr-david-brito-jr-endocrinologista-nutrologo', 'Dr. David Brito Jr, endocrinologista e nutrólogo, usando terno diante de fundo azul', '(min-width:1024px) 498px, 92vw', eager=true) }}
+     </div>
+     <span class="tag absolute -bottom-4 right-2 bg-white px-5 py-3 text-[#2C3A66] shadow-lg sm:right-6">Telemedicina para todo o Brasil</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="como-funciona" class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-4 text-[#2C3A66]">Como funciona a consulta on-line</h2>
+   <p class="mb-10">Um protocolo individualizado, do primeiro contato ao seu plano de cuidado.</p>
+   {{ m.steps_grid([
+     ['Questionário', 'Antes da consulta, você responde a um questionário sobre sua alimentação e sua rotina.'],
+     ['Consulta por vídeo', 'A consulta é feita por vídeo. Você pode enviar exames previamente para análise.'],
+     ['Exames', 'Solicitação ou revisão de exames laboratoriais e de imagem.'],
+     ['Nutroterapia individualizada', 'Orientação nutricional e de estilo de vida, com relatório personalizado e, quando indicado, terapias farmacológicas complementares.']
+   ]) }}
+   <p class="mt-8 rounded-2xl bg-[#F7F4EE] p-6 text-[#2C3A66]">A avaliação é adaptada à distância: não há bioimpedância durante a consulta remota, e outras informações clínicas orientam o acompanhamento.</p>
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="shell">
+   <h2 class="mb-4 text-[#2C3A66]">Em que posso ajudar</h2>
+   <p class="mb-10 max-w-2xl">Endocrinologia e Metabologia ({{ site.doctor.rqe_endo }}) e Nutrologia ({{ site.doctor.rqe_nutro }}) no mesmo atendimento.</p>
+   {{ m.services_list() }}
+  </div>
+ </section>
+
+ {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre a telemedicina', cls='section-pad bg-white') }}
+
+ <section class="section-pad">
+  <div class="shell">
+   <h2 class="mb-4 text-[#2C3A66]">Prefere o atendimento presencial?</h2>
+   <p class="mb-10 max-w-2xl">Também atendo em consultório, com bioimpedância no local.</p>
+   <div class="grid gap-5 md:grid-cols-2">
+    {{ m.location_card('praia_grande', title_href=root ~ 'endocrinologista-nutrologo-praia-grande/', anchor=false) }}
+    {{ m.location_card('mendonca_costa', title_href=root ~ 'endocrinologista-nutrologo-santos/', anchor=false) }}
+   </div>
+  </div>
+ </section>
+{% endblock %}

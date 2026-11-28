@@ -1,0 +1,195 @@
+{#- Componentes reutilizados nas páginas. -#}
+
+{% macro icon_chat(cls='h-5 w-5') -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="{{ cls }}"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+{%- endmacro %}
+
+{% macro icon_instagram(cls='h-4 w-4') -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="{{ cls }}"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+{%- endmacro %}
+
+{% macro srcset(name, ext) -%}
+{%- for w in img[name].widths %}{{ root }}assets/img/{{ name }}-{{ w }}.{{ ext }} {{ w }}w{% if not loop.last %}, {% endif %}{% endfor -%}
+{%- endmacro %}
+
+{% macro picture(name, alt, sizes, cls='photo', eager=false) -%}
+{%- set m = img[name] -%}
+{%- set big = m.widths[-1] -%}
+<picture>
+<source type="image/avif" srcset="{{ srcset(name, 'avif') }}" sizes="{{ sizes }}">
+<source type="image/webp" srcset="{{ srcset(name, 'webp') }}" sizes="{{ sizes }}">
+<img class="{{ cls }}" src="{{ root }}assets/img/{{ name }}-{{ m.widths[0] if not eager else m.widths[1] }}.jpg" srcset="{{ srcset(name, 'jpg') }}" sizes="{{ sizes }}" width="{{ big }}" height="{{ m.sizes[big|string].h }}" alt="{{ alt }}"{% if eager %} fetchpriority="high" decoding="async"{% else %} loading="lazy" decoding="async"{% endif %}>
+</picture>
+{%- endmacro %}
+
+{% macro wa_button(key, label, cls='button button-primary', icon=false) -%}
+<a class="{{ cls }}" href="{{ wa[key] }}" target="_blank" rel="noopener noreferrer">{% if icon %}{{ icon_chat() }}<span>{{ label }}</span>{% else %}{{ label }}{% endif %}</a>
+{%- endmacro %}
+
+{% macro breadcrumb(label) -%}
+<nav aria-label="Você está em" class="breadcrumb mb-8">
+ <a href="{{ root }}">Início</a><span aria-hidden="true">›</span><span aria-current="page">{{ label }}</span>
+</nav>
+{%- endmacro %}
+
+{% macro location_card(key, h='h3', title_href=none, anchor=true) -%}
+{%- set l = site.locations[key] -%}
+<article class="card flex flex-col p-7"{% if anchor %} id="{{ l.id }}"{% endif %}>
+ <{{ h }} class="mb-3 text-[#2C3A66]">{% if title_href %}<a class="title-link" href="{{ title_href }}">{{ l.name }}</a>{% else %}{{ l.name }}{% endif %}</{{ h }}>
+ {%- if key == 'angiocorpore' %}
+ <p class="mb-2">{{ l.address_line }}</p>
+ <a class="mb-2 text-[#2C3A66] underline" href="tel:{{ l.phone_tel }}">Tel. {{ l.phone_display }}</a>
+ <p class="mb-5">{{ l.hours }}</p>
+ <div class="mt-auto flex flex-wrap gap-3">
+  <a class="button button-primary" href="tel:{{ l.phone_tel }}">Ligar</a><button class="button button-outline" type="button" data-copy="{{ l.phone_display }}" data-copy-feedback="copy-feedback-{{ l.id }}">Copiar telefone</button><a class="button button-outline" href="{{ maps[key] }}" target="_blank" rel="noopener noreferrer">Como chegar</a>
+ </div>
+ <p id="copy-feedback-{{ l.id }}" class="mt-3 text-sm text-[#2C3A66]" role="status" aria-live="polite"></p>
+ {%- else %}
+ {% if l.bio %}<span class="tag mb-3 self-start bg-[#F7F4EE] px-3 py-1 text-[#9A5B34]">Bioimpedância no local</span>{% endif %}
+ <p class="mb-3">{{ l.hours }}</p>
+ <p class="mb-2">{{ l.address_line }}</p>
+ <a class="mb-3 text-[#2C3A66] underline" href="tel:{{ l.phone_tel }}">Tel. {{ l.phone_display }}</a>
+ <div class="mt-auto flex flex-wrap gap-3 pt-5">
+  <a class="button button-primary" href="{{ wa[l.whatsapp_message] }}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="button button-outline" href="{{ maps[key] }}" target="_blank" rel="noopener noreferrer">Como chegar</a>
+ </div>
+ {%- endif %}
+</article>
+{%- endmacro %}
+
+{% macro telemedicine_card(h='h3', title_href=none) -%}
+<article class="flex flex-col rounded-[1.25rem] bg-[#2C3A66] p-7 text-white">
+ <{{ h }} class="mb-4 text-white">{% if title_href %}<a class="title-link" href="{{ title_href }}">Telemedicina</a>{% else %}Telemedicina{% endif %}</{{ h }}>
+ <p class="mb-6">Consultas por vídeo para pacientes de todo o Brasil, com a mesma avaliação individualizada.</p>
+ <a class="button button-light mt-auto self-start" href="{{ wa.telemedicina }}" target="_blank" rel="noopener noreferrer">Agendar on-line</a>
+</article>
+{%- endmacro %}
+
+{% macro faq_list(items) -%}
+<div class="faq">
+ {%- for f in items %}
+ <details>
+  <summary>{{ f.q }}</summary>
+  <p>{{ f.a }}</p>
+  {%- if f.link is defined %}
+  <a class="mb-5 inline-block text-[#2C3A66] underline" href="{{ wa[f.link[1]] }}" target="_blank" rel="noopener noreferrer">{{ f.link[0] }}</a>
+  {%- endif %}
+ </details>
+ {%- endfor %}
+</div>
+{%- endmacro %}
+
+{% macro faq_section(items, heading='Perguntas frequentes', id='duvidas', cls='section-pad') -%}
+<section id="{{ id }}" class="{{ cls }}">
+ <div class="shell grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+  <h2 class="text-[#2C3A66]">{{ heading }}</h2>
+  {{ faq_list(items) }}
+ </div>
+</section>
+{%- endmacro %}
+
+{% macro steps_grid(steps) -%}
+<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+ {%- for s in steps %}
+ <article class="card p-6">
+  <span class="number">{{ loop.index }}</span>
+  <h3 class="my-4 text-[#2C3A66]">{{ s[0] }}</h3>
+  <p>{{ s[1] }}</p>
+ </article>
+ {%- endfor %}
+</div>
+{%- endmacro %}
+
+{% macro bio_list() -%}
+<ul class="rounded-[1.5rem] bg-[#F7F4EE] p-6 sm:p-9">
+ {%- for b in site.bio_items %}
+ <li class="{% if loop.last %}border-y{% else %}border-t{% endif %} border-[#E7E1D7] py-4">{{ b[0] }} – {{ b[1] }}</li>
+ {%- endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro bio_phone() -%}
+<figure id="bio-phone" aria-label="Animação ilustrativa de peso, massa muscular e gordura corporal ao longo de 90 dias. Resultados individuais variam." class="mx-auto max-w-[250px] lg:mx-0">
+ <div class="bio-device" aria-hidden="true">
+  <div class="bio-screen">
+   <div class="mb-5 flex items-center justify-between text-[10px] font-bold">
+    <span>09:41</span><span class="rounded-full bg-[#1E2638] px-7 py-2"></span><span>▂▄▆</span>
+   </div>
+   <div class="mb-5 grid grid-cols-3 gap-1">
+    <span class="bio-track"><span class="bio-fill block"></span></span><span class="bio-track"><span class="bio-fill block"></span></span><span class="bio-track"><span class="bio-fill block"></span></span>
+   </div>
+   <p class="eyebrow">Bioimpedância</p>
+   <p class="font-serif text-base leading-tight tracking-[-0.01em]">Sua evolução em 90 dias</p>
+   <div class="bio-scene active">
+    <p class="mt-6 text-sm font-bold">Peso</p>
+    <p class="font-serif text-3xl">79,8 <small class="font-sans text-sm">kg</small></p>
+    <svg viewBox="0 0 190 110" class="mt-5 w-full" aria-hidden="true" focusable="false">
+     <path d="M10 25 L65 43 L120 65 L180 82" fill="none" stroke="#2C3A66" stroke-width="3" stroke-linecap="round"/><path d="M10 25 L65 43 L120 65 L180 82 L180 100 L10 100Z" fill="#2C3A66" opacity=".09"/>
+    </svg>
+    <p class="text-[10px] text-[#5A6377]">Início 82,4 kg · 90 dias 79,8 kg</p>
+   </div>
+   <div class="bio-scene">
+    <p class="mt-6 text-sm font-bold">Massa muscular</p>
+    <p class="font-serif text-3xl">30,0 <small class="font-sans text-sm">kg</small></p>
+    <div class="bio-bars">
+     <span style="height:38%"></span><span style="height:55%"></span><span style="height:73%"></span><span style="height:88%;background:#2E7D73"></span>
+    </div>
+    <p class="mt-3 text-[10px] text-[#5A6377]">Início 28,2 kg · 90 dias 30,0 kg</p>
+   </div>
+   <div class="bio-scene">
+    <p class="mt-6 text-sm font-bold">Gordura corporal</p>
+    <div class="bio-ring"></div>
+    <p class="text-center text-[10px] text-[#5A6377]">Início 37,6% · 90 dias 33,3%</p>
+   </div>
+  </div>
+ </div>
+ <figcaption class="mt-3 text-center text-xs leading-relaxed text-[#5A6377]">Apenas modelo ilustrativo. Não é promessa de resultados: todo tratamento depende de vários fatores.</figcaption>
+</figure>
+{%- endmacro %}
+
+{% macro services_list() -%}
+<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+ {%- for s in site.services %}
+ <article class="card p-6">
+  <span class="number">{{ '%02d'|format(loop.index) }}</span>
+  <h3 class="my-3 text-[#2C3A66]">{% if s.page is defined and s.page != page.path %}<a class="title-link" href="{{ root }}{{ s.page }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3>
+  <p>{{ s.body }}</p>
+ </article>
+ {%- endfor %}
+</div>
+{%- endmacro %}
+
+{% macro myths_grid() -%}
+<div class="grid gap-5 md:grid-cols-2">
+ {%- for m in site.myths %}
+ <article class="card p-7">
+  <h3 class="mb-4 text-[#2C3A66]">{{ m[0] }}</h3>
+  <p class="eyebrow mb-3">{{ m[1] }}</p>
+  <p>{{ m[2] }}</p>
+ </article>
+ {%- endfor %}
+</div>
+{%- endmacro %}
+
+{% macro timeline() -%}
+<div class="my-10 grid gap-4 md:grid-cols-3">
+ <div class="card border-t-4 border-t-[#9A5B34] p-6"><p class="text-[#2C3A66]"><span class="label-caps">Dia 0</span> – Avaliação inicial completa</p></div>
+ <div class="card border-t-4 border-t-[#9A5B34] p-6"><p class="text-[#2C3A66]"><span class="label-caps">Entre as consultas</span> – Nutroterapia na mão e acompanhamento (app Nutroterapia de Bolso e mensagens)</p></div>
+ <div class="card border-t-4 border-t-[#9A5B34] p-6"><p class="text-[#2C3A66]"><span class="label-caps">Dia 90</span> – Reavaliação com novos dados</p></div>
+</div>
+{%- endmacro %}
+
+{% macro see_also(items) -%}
+<section class="section-pad bg-white">
+ <div class="shell">
+  <h2 class="mb-10 text-[#2C3A66]">Veja também</h2>
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+   {%- for it in items %}
+   <article class="card p-6">
+    <h3 class="mb-3 text-[#2C3A66]"><a class="title-link" href="{{ root }}{{ it[0] }}">{{ it[1] }}</a></h3>
+    <p>{{ it[2] }}</p>
+   </article>
+   {%- endfor %}
+  </div>
+ </div>
+</section>
+{%- endmacro %}

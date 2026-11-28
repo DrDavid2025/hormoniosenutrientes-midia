@@ -1,0 +1,53 @@
+{% extends 'layout.j2' %}
+{% block content %}
+ <section class="section-pad">
+  <div class="shell">
+   {{ m.breadcrumb('Medicamentos antiobesidade') }}
+   <div class="max-w-3xl">
+    <p class="eyebrow mb-5">Guia gratuito</p>
+     <h1 class="mb-7 text-[#2C3A66]">Curiosidades sobre medicamentos antiobesidade</h1>
+    <p class="mb-4">Como esses medicamentos agem no corpo? Quem pode se beneficiar, e quem não deve usar? Como preservar a massa muscular durante o tratamento?</p>
+    <p class="text-[#5A6377]">Guia educativo escrito pelo {{ site.doctor.name }}, médico endocrinologista e nutrólogo · {{ site.doctor.crm }} · {{ site.doctor.rqe_endo }} · {{ site.doctor.rqe_nutro }}.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell">
+   <div class="grid gap-6 lg:grid-cols-3">
+    {%- for g in site.guide %}
+    <article class="rounded-2xl bg-[#F7F4EE] p-6">
+     <h2 class="mb-4 text-[1.1875rem] text-[#2C3A66]">{{ loop.index }}. {{ g[0] }}</h2>
+     <p>{{ g[1] }}</p>
+    </article>
+    {%- endfor %}
+   </div>
+   <p class="my-7 text-[#5A6377]">{{ site.guide_disclaimer }}</p>
+   {{ m.wa_button('geral', 'Agendar avaliação pelo WhatsApp') }}
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="shell">
+   <h2 class="mb-10 text-[#2C3A66]">Para entender melhor</h2>
+   <div class="grid gap-5 md:grid-cols-2">
+    <article class="card p-7">
+     <p class="eyebrow mb-3">{{ site.curiosities[2].label }}</p>
+     <h3 class="mb-4 text-[#2C3A66]">{{ site.curiosities[2].title }}</h3>
+     <p>{{ site.curiosities[2].body }}</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">{{ site.curiosities[3].label }}</p>
+     <h3 class="mb-4 text-[#2C3A66]">{{ site.curiosities[3].title }}</h3>
+     <p>{{ site.curiosities[3].body }}</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ {{ m.see_also([
+   ['emagrecimento-e-obesidade/', 'Emagrecimento e obesidade', 'Tratamento individualizado, com orientação alimentar, mudança de estilo de vida e, quando indicado, terapias farmacológicas modernas.'],
+   ['bioimpedancia/', 'Bioimpedância', 'O exame que acompanha a massa muscular e a gordura corporal ao longo do tratamento.'],
+   ['telemedicina/', 'Consulta por telemedicina', 'Consultas por vídeo para pacientes de todo o Brasil.']
+ ]) }}
+{% endblock %}

@@ -1,0 +1,94 @@
+{%- import 'macros.j2' as m with context -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+{% if page.key != '404' %}<link rel="canonical" href="{{ page.url }}">
+{% endif %}
+<meta name="robots" content="{{ page.robots or 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+<meta name="author" content="{{ site.doctor.name }} – {{ site.doctor.crm }}">
+<meta name="theme-color" content="#2C3A66">
+<meta name="format-detection" content="telephone=no">
+<meta name="geo.region" content="BR-SP">
+<meta name="geo.placename" content="{{ page.geo_place or 'Santos e Praia Grande' }}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.site_name }}">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url }}">
+<meta property="og:image" content="{{ site.origin }}/assets/img/og-dr-david-brito-jr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dr. David Brito Jr – Endocrinologia e Metabologia · Nutrologia – Santos, Praia Grande e telemedicina">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.og_title or page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ site.origin }}/assets/img/og-dr-david-brito-jr.jpg">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="48x48">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="manifest" href="{{ root }}site.webmanifest">
+<link rel="preload" href="{{ root }}assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+{%- block preload %}{% endblock %}
+{% if inline_css %}
+<style>{{ inline_css|safe }}</style>
+{% else %}
+<link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ css_version }}">
+{% endif %}
+<script type="application/ld+json">{{ jsonld|safe }}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="sticky top-0 z-40 border-b border-[#E7E1D7] bg-[#F7F4EE]/95 backdrop-blur-md">
+ <div class="shell flex min-h-[82px] items-center justify-between gap-4">
+  <a href="{{ home }}#inicio" class="shrink min-w-0 no-underline text-[#2C3A66]"><span class="brand-name block">{{ site.brand }}</span><span class="block">{{ site.brand_sub }}</span></a>
+  <nav id="desktop-nav" aria-label="Navegação principal" class="flex items-center gap-4">
+   <a class="nav-link" href="{{ home }}#curiosidades">Curiosidades</a><a class="nav-link" href="{{ home }}#como-funciona">Como funciona</a><a class="nav-link" href="{{ home }}#projeto-90-dias">Projeto 90 Dias</a><a class="nav-link" href="{{ home }}#sobre">Sobre</a><a class="nav-link" href="{{ home }}#locais">Locais</a><a class="nav-link" href="{{ home }}#duvidas">Dúvidas</a> <a class="button button-primary whitespace-nowrap" href="{{ wa[page.wa or 'geral'] }}" target="_blank" rel="noopener noreferrer">{{ m.icon_chat() }}<span>Agendar consulta</span></a>
+  </nav>
+  <div class="flex shrink-0 items-center gap-2">
+   <a id="mobile-cta" class="button button-primary px-3" href="{{ wa[page.wa or 'geral'] }}" target="_blank" rel="noopener noreferrer">Agendar</a> <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="rounded-lg border border-[#2C3A66] px-3 py-2 leading-6 text-[#2C3A66]">☰</button>
+  </div>
+ </div>
+ <nav id="mobile-menu" aria-label="Navegação móvel" class="shell hidden flex-col gap-4 border-t border-[#E7E1D7] py-5">
+  <a href="{{ home }}#curiosidades" class="nav-link">Curiosidades</a><a href="{{ home }}#como-funciona" class="nav-link">Como funciona</a><a href="{{ home }}#projeto-90-dias" class="nav-link">Projeto 90 Dias</a><a href="{{ home }}#sobre" class="nav-link">Sobre</a><a href="{{ home }}#locais" class="nav-link">Locais</a><a href="{{ home }}#duvidas" class="nav-link">Dúvidas</a>
+ </nav>
+</header>
+<main id="conteudo">
+{% block content %}{% endblock %}
+{% block closing %}
+ <section class="section-pad bg-[#2C3A66] text-center">
+  <div class="shell leading-6">
+   <picture><source type="image/webp" srcset="{{ root }}assets/img/whatsapp-112.webp 1x, {{ root }}assets/img/whatsapp-168.webp 1.5x"><img class="mx-auto mb-5 h-[56px] w-[56px] object-contain" src="{{ root }}assets/img/whatsapp-112.png" width="56" height="56" alt="Ícone do WhatsApp" loading="lazy" decoding="async"></picture>
+   <h2 class="mx-auto mb-5 max-w-3xl text-white">Seu cuidado começa com uma conversa.</h2>
+   <p class="mx-auto mb-8 max-w-xl text-white">Agende sua avaliação pelo WhatsApp e escolha o local mais conveniente para você.</p>
+   <a class="button button-light" href="{{ wa[page.wa or 'geral'] }}" target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+   <br>
+   <a class="mt-5 inline-block leading-[normal] text-white underline" href="tel:{{ site.whatsapp.tel }}">{{ site.whatsapp.display }}</a>
+  </div>
+ </section>
+{% endblock %}
+</main>
+<footer class="bg-[#F7F4EE] py-12">
+ <div class="shell">
+  <p class="mb-4 font-serif text-[#2C3A66]">{{ site.brand }}</p>
+  <p class="mb-5">Responsável técnico: {{ site.doctor.name }} · {{ site.doctor.crm }} · {{ site.doctor.rqe_endo }} (Endocrinologia e Metabologia) · {{ site.doctor.rqe_nutro }} (Nutrologia)</p>
+  <nav aria-label="Páginas do site" class="mb-6 flex flex-wrap gap-x-6 gap-y-3">
+   {%- for p in footer_pages %}
+   <a class="text-[#2C3A66] underline" href="{{ root }}{{ p.path }}"{% if p.path == page.path %} aria-current="page"{% endif %}>{{ p.nav }}</a>
+   {%- endfor %}
+  </nav>
+  <div class="mb-6 flex flex-wrap gap-6">
+   <a class="text-[#2C3A66] underline" href="{{ site.doctor.instagram_url }}" target="_blank" rel="noopener noreferrer me">Instagram {{ site.doctor.instagram_handle }}</a><a class="text-[#2C3A66] underline" href="{{ root }}politica-de-privacidade/">Política de Privacidade (LGPD)</a>
+  </div>
+  <p class="border-t border-[#E7E1D7] pt-6">As informações deste site têm caráter educativo e não substituem a consulta médica. Imagens ilustrativas. © {{ site.year }} {{ site.company }}.</p>
+ </div>
+</footer>
+<a id="wa-float" class="float-wa button button-primary h-12 w-12 !p-0" href="{{ wa[page.wa or 'geral'] }}" target="_blank" rel="noopener noreferrer" aria-label="Agendar consulta pelo WhatsApp">{{ m.icon_chat('h-6 w-6') }}</a>
+<script src="{{ root }}assets/js/site.js?v={{ js_version }}" defer></script>
+</body>
+</html>

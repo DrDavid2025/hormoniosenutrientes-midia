@@ -1,0 +1,27 @@
+{
+ "name": "Dr. David Brito Jr – Endocrinologia e Nutrologia",
+ "short_name": "Dr. David Brito Jr",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "display": "browser",
+ "background_color": "#F7F4EE",
+ "theme_color": "#2C3A66",
+ "icons": [
+  {
+   "src": "assets/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

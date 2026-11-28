@@ -1,0 +1,7 @@
+# hormoniosenutrientes.com.br
+User-agent: *
+Allow: /
+Disallow: /src/
+Disallow: /tools/
+
+Sitemap: https://hormoniosenutrientes.com.br/sitemap.xml

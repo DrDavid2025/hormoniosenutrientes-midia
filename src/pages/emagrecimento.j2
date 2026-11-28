@@ -1,0 +1,105 @@
+{% extends 'layout.j2' %}
+{% block content %}
+ <section class="section-pad overflow-hidden">
+  <div class="shell">
+   {{ m.breadcrumb('Emagrecimento e obesidade') }}
+   <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
+    <div>
+     <p class="eyebrow mb-5">Endocrinologia e Nutrologia</p>
+     <h1 class="mb-7 text-[#2C3A66]">Emagrecimento e tratamento da obesidade</h1>
+     <p class="mb-4 max-w-[39rem] font-serif text-[1.1875rem] text-[#2C3A66]">Seu peso é só um número. Vamos descobrir o que está por trás dele.</p>
+     <p class="mb-8 max-w-[39rem]">O tratamento é individualizado, com orientação alimentar, mudança de estilo de vida e, quando indicado, terapias farmacológicas modernas. Atendo em Santos, Praia Grande e por telemedicina para todo o Brasil.</p>
+     <div class="hero-actions flex flex-wrap gap-3">
+      {{ m.wa_button('emagrecimento', 'Agendar avaliação', icon=true) }}<a class="button button-outline" href="#como-funciona">Como funciona</a>
+     </div>
+    </div>
+    <div class="relative">
+     <div class="aspect-[4/4.5] overflow-hidden rounded-[2rem] bg-[#E6DED3]">
+      {{ m.picture('dr-david-brito-jr-consultorio', 'Dr. David Brito Jr usando jaleco branco e estetoscópio', '(min-width:1024px) 498px, 92vw', eager=true) }}
+     </div>
+     <span class="tag absolute -bottom-4 right-2 bg-white px-5 py-3 text-[#2C3A66] shadow-lg sm:right-6">Santos · Praia Grande · Telemedicina</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+   <div>
+    <p class="eyebrow mb-4">Composição corporal</p>
+    <h2 class="mb-6 text-[#2C3A66]">A balança não conta a história toda</h2>
+    <p>O peso é a soma de tudo: músculo, gordura, água, ossos e órgãos. A bioimpedância separa essas partes e mostra o que realmente mudou. É um exame rápido e indolor, feito na própria consulta. <a class="text-link" href="{{ root }}bioimpedancia/">Saiba como é o exame e o preparo</a>.</p>
+   </div>
+   {{ m.bio_list() }}
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="shell">
+   <h2 class="mb-4 text-[#2C3A66]">Você sabia?</h2>
+   <p class="mb-10 max-w-2xl">Pequenas descobertas sobre o corpo que mudam a forma de cuidar da saúde.</p>
+   <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    {%- for c in site.curiosities %}
+    <article class="card">
+     <div class="h-48 overflow-hidden">
+      {{ m.picture(c.slug, c.alt, '(min-width:1024px) 268px, (min-width:768px) 46vw, 92vw') }}
+     </div>
+     <div class="p-6">
+      <p class="eyebrow mb-3">{{ c.label }}</p>
+      <h3 class="mb-3 text-[#2C3A66]">{{ c.title }}</h3>
+      <p>{{ c.body }}</p>
+     </div>
+    </article>
+    {%- endfor %}
+   </div>
+  </div>
+ </section>
+
+ <section id="como-funciona" class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-4 text-[#2C3A66]">Como funciona a avaliação</h2>
+   <p class="mb-10">Um protocolo individualizado, do primeiro contato ao seu plano de cuidado.</p>
+   {{ m.steps_grid(site.steps) }}
+  </div>
+ </section>
+
+ <section id="projeto-90-dias" class="section-pad">
+  <div class="shell">
+   <div class="max-w-3xl">
+    <h2 class="mb-5 text-[#2C3A66]">Projeto 90 Dias</h2>
+    <p class="mb-4">Um ciclo de cuidado com reavaliação planejada.</p>
+    <p class="mb-4">Por que 90 dias? É o intervalo médio em que costumamos conseguir comparar, com dados, a evolução de exames, composição corporal e sintomas: no controle do diabetes, nas deficiências nutricionais e no peso.</p>
+    <p>Um exemplo curioso: a hemoglobina glicada mostra a média da glicose dos últimos 2 a 3 meses.</p>
+   </div>
+   {{ m.timeline() }}
+   <p>Cada pessoa evolui no seu ritmo, e a nutroterapia é ajustada a cada reavaliação.</p>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell">
+   <div class="rounded-[2rem] border border-[#E7E1D7] bg-[#F7F4EE] p-7 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12">
+    <div>
+     <h2 class="mb-5 max-w-2xl text-[#2C3A66]">E os medicamentos antiobesidade?</h2>
+     <p class="max-w-2xl">Como esses medicamentos agem no corpo? Quem pode se beneficiar, e quem não deve usar? Como preservar a massa muscular durante o tratamento?</p>
+    </div>
+    <a class="button button-primary mt-7 shrink-0 lg:mt-0" href="{{ root }}medicamentos-antiobesidade/">Ler o guia</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad bg-[#2C3A66]">
+  <div class="shell">
+   <h2 class="mb-10 text-white">Mito ou verdade?</h2>
+   {{ m.myths_grid() }}
+  </div>
+ </section>
+
+ {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre emagrecimento') }}
+
+ {{ m.see_also([
+   ['endocrinologista-nutrologo-santos/', 'Atendimento em Santos', 'Dois endereços no Gonzaga: Instituto Mendonça Costa e Clínica Angiocorpore.'],
+   ['endocrinologista-nutrologo-praia-grande/', 'Atendimento em Praia Grande', 'Consultório no Boqueirão, com bioimpedância no local.'],
+   ['telemedicina/', 'Consulta por telemedicina', 'Consultas por vídeo para pacientes de todo o Brasil.']
+ ]) }}
+{% endblock %}

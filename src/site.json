@@ -1,0 +1,204 @@
+{
+  "origin": "https://hormoniosenutrientes.com.br",
+  "site_name": "Dr. David Brito Jr – Endocrinologia e Nutrologia",
+  "brand": "David Brito Jr",
+  "brand_sub": "Endocrinologia e Metabologia · Nutrologia",
+  "company": "D. de Almeida Brito Junior LTDA",
+  "year": 2026,
+  "doctor": {
+    "name": "Dr. David Brito Jr",
+    "full_name": "David de Almeida Brito Junior",
+    "crm": "CRM-SP 112.166",
+    "crm_number": "112166",
+    "rqe_endo": "RQE 130.471",
+    "rqe_nutro": "RQE 33.420",
+    "instagram_url": "https://www.instagram.com/dr.davidbritojr/",
+    "instagram_handle": "@dr.davidbritojr"
+  },
+  "whatsapp": {
+    "number": "5513996655999",
+    "tel": "+5513996655999",
+    "display": "(13) 99665-5999",
+    "messages": {
+      "geral": "Olá! Vim pelo site hormoniosenutrientes.com.br e gostaria de agendar uma consulta com o Dr. David Brito Jr.",
+      "praia_grande": "Olá! Vim pelo site e gostaria de agendar uma consulta no Consultório Praia Grande.",
+      "santos": "Olá! Vim pelo site e gostaria de agendar no Instituto Mendonça Costa (Santos).",
+      "telemedicina": "Olá! Vim pelo site e gostaria de agendar uma consulta por Telemedicina.",
+      "bioimpedancia": "Olá! Vim pelo site e gostaria de agendar uma consulta com bioimpedância.",
+      "emagrecimento": "Olá! Vim pelo site e gostaria de agendar uma avaliação para emagrecimento."
+    }
+  },
+  "locations": {
+    "praia_grande": {
+      "id": "consultorio-praia-grande",
+      "name": "Consultório Praia Grande",
+      "street": "Av. Presidente Costa e Silva, 609 – Conj. 902",
+      "district": "Boqueirão",
+      "city": "Praia Grande",
+      "state": "SP",
+      "postal_code": "11701-000",
+      "address_line": "Av. Presidente Costa e Silva, 609 – Conj. 902, Boqueirão, Praia Grande – SP",
+      "phone_display": "(13) 3473-9109",
+      "phone_tel": "+551334739109",
+      "maps_query": "Av. Presidente Costa e Silva, 609 Conj. 902, Boqueirão, Praia Grande SP",
+      "bio": true,
+      "hours": "Disponibilidade mediante agendamento.",
+      "whatsapp_message": "praia_grande"
+    },
+    "mendonca_costa": {
+      "id": "instituto-mendonca-costa",
+      "name": "Instituto Mendonça Costa",
+      "street": "R. Jorge Tibiriçá, 11",
+      "district": "Gonzaga",
+      "city": "Santos",
+      "state": "SP",
+      "postal_code": "11055-250",
+      "address_line": "R. Jorge Tibiriçá, 11, Gonzaga, Santos – SP",
+      "phone_display": "(13) 3222-8024",
+      "phone_tel": "+551332228024",
+      "maps_query": "R. Jorge Tibiriçá, 11, Gonzaga, Santos SP",
+      "bio": true,
+      "hours": "Disponibilidade mediante agendamento.",
+      "whatsapp_message": "santos"
+    },
+    "angiocorpore": {
+      "id": "clinica-angiocorpore",
+      "name": "Clínica Angiocorpore",
+      "street": "R. Tocantins, 70",
+      "district": "Gonzaga",
+      "city": "Santos",
+      "state": "SP",
+      "postal_code": "11055-341",
+      "address_line": "R. Tocantins, 70, Gonzaga, Santos – SP",
+      "phone_display": "(13) 3208-0800",
+      "phone_tel": "+551332080800",
+      "maps_query": "R. Tocantins, 70, Gonzaga, Santos SP",
+      "bio": false,
+      "hours": "Sábados · Agendamento direto pela recepção da clínica",
+      "whatsapp_message": null
+    }
+  },
+  "services": [
+    {
+      "slug": "emagrecimento-e-obesidade",
+      "title": "Emagrecimento e obesidade",
+      "body": "Tratamento individualizado, com orientação alimentar, mudança de estilo de vida e, quando indicado, terapias farmacológicas modernas.",
+      "alt": "Imagem ilustrativa de alimentação saudável",
+      "page": "emagrecimento-e-obesidade/"
+    },
+    {
+      "slug": "ganho-de-massa-magra",
+      "title": "Ganho de massa magra",
+      "body": "A bioimpedância mostra quanto músculo você tem e onde está. A partir daí, ajustamos proteínas, energia e estratégia ao seu objetivo.",
+      "alt": "Imagem ilustrativa de treino de força"
+    },
+    {
+      "slug": "disposicao-e-energia",
+      "title": "Disposição e energia",
+      "body": "Cansaço constante tem causa. Investigamos deficiências de vitaminas e minerais, alterações hormonais e hábitos que roubam sua energia.",
+      "alt": "Imagem ilustrativa de descanso e bem-estar"
+    },
+    {
+      "slug": "diabetes-e-pre-diabetes",
+      "title": "Diabetes e pré-diabetes",
+      "body": "Acompanhamento do controle glicêmico com metas claras, alimentação que cabe no seu dia e reavaliações periódicas.",
+      "alt": "Imagem ilustrativa relacionada ao acompanhamento do diabetes"
+    },
+    {
+      "slug": "colesterol-e-triglicerideos",
+      "title": "Colesterol e triglicerídeos",
+      "body": "Cuidado do perfil lipídico integrado à alimentação, ao peso e ao metabolismo, com tratamento medicamentoso quando necessário.",
+      "alt": "Imagem ilustrativa de ingredientes para uma refeição"
+    },
+    {
+      "slug": "ansiedade-humor-e-alimentacao",
+      "title": "Ansiedade, humor e alimentação",
+      "body": "Atenção à relação entre alimentação, sono, hormônios e bem-estar emocional, que se influenciam o tempo todo.",
+      "alt": "Imagem ilustrativa de prática de bem-estar"
+    }
+  ],
+  "curiosities": [
+    {
+      "slug": "sono-e-apetite",
+      "label": "Sono e apetite",
+      "title": "Dormir mal aumenta a fome",
+      "body": "Poucas noites mal dormidas já alteram os hormônios do apetite: a grelina, que estimula a fome, sobe, e a leptina, que sinaliza saciedade, cai. Por isso o sono faz parte da avaliação.",
+      "alt": "Imagem ilustrativa de descanso e sono"
+    },
+    {
+      "slug": "musculo-e-glicose",
+      "label": "Músculo e glicose",
+      "title": "O músculo é um órgão metabólico",
+      "body": "Depois das refeições, os músculos são o principal destino da glicose que circula no sangue. Mais massa magra significa melhor controle da glicemia, e não é só uma questão de estética.",
+      "alt": "Imagem ilustrativa de atividade física em academia"
+    },
+    {
+      "slug": "cerebro-e-fome",
+      "label": "Cérebro e fome",
+      "title": "A fome começa no cérebro",
+      "body": "O hipotálamo recebe sinais do intestino, da gordura e do pâncreas e decide quando você sente fome ou saciedade. Os medicamentos mais modernos para obesidade agem justamente nessa conversa.",
+      "alt": "Imagem ilustrativa relacionada ao cérebro e à percepção da fome"
+    },
+    {
+      "slug": "refeicao-equilibrada",
+      "label": "Cada degrau conta",
+      "title": "Pequenas perdas, grandes ganhos",
+      "body": "Em pessoas com excesso de peso, perder de 5% a 10% do peso costuma já melhorar glicemia, pressão arterial e colesterol. Não é preciso chegar ao \"peso ideal\" para começar a colher benefícios.",
+      "alt": "Imagem ilustrativa de refeição equilibrada"
+    }
+  ],
+  "bio_items": [
+    ["Massa muscular", "O músculo que move você e que ajuda a controlar a glicose."],
+    ["Gordura corporal", "Quanto do seu peso é gordura, em percentual e em quilos."],
+    ["Gordura visceral", "A gordura que envolve os órgãos do abdômen. Não aparece no espelho, mas é a mais ligada à resistência à insulina e à inflamação."],
+    ["Água corporal", "Como estão a hidratação e a distribuição de líquidos no corpo."],
+    ["Taxa metabólica basal", "Estimativa da energia que seu corpo gasta em repouso, ponto de partida para a sua nutroterapia."]
+  ],
+  "steps": [
+    ["Questionário", "Antes da consulta, você responde a um questionário sobre sua alimentação e sua rotina."],
+    ["Consulta e avaliação", "Exame físico completo e avaliação da composição corporal por bioimpedanciometria."],
+    ["Exames", "Solicitação ou revisão de exames laboratoriais e de imagem."],
+    ["Nutroterapia individualizada", "Orientação nutricional e de estilo de vida, com relatório personalizado e, quando indicado, terapias farmacológicas complementares."]
+  ],
+  "myths": [
+    ["Comer à noite engorda mais.", "Em parte", "O que mais pesa é o total do dia e a qualidade das escolhas. Mas jantares muito tardios e pesados podem atrapalhar o sono, e dormir mal aumenta a fome no dia seguinte."],
+    ["Metabolismo lento é quase sempre culpa da tireoide.", "Mito", "O hipotireoidismo pode reduzir o gasto de energia e deve ser investigado, mas na maioria das vezes a dificuldade para emagrecer envolve massa muscular, sono, medicamentos, rotina e alimentação."],
+    ["Dá para ter peso normal e excesso de gordura.", "Verdade", "Uma pessoa com IMC normal pode ter pouca massa muscular e gordura corporal elevada. Por isso avaliamos a composição corporal, e não só o peso."],
+    ["Suplemento substitui uma alimentação equilibrada.", "Mito", "Suplementos são úteis quando há deficiência comprovada ou necessidade específica, mas não substituem a comida. A indicação deve ser individual."]
+  ],
+  "guide": [
+    ["Como agem no corpo?", "Algumas classes imitam ou potencializam hormônios da saciedade. Elas participam da sinalização entre intestino e cérebro, inclusive no hipotálamo, ajudando a reduzir o chamado ruído alimentar. Dependendo do medicamento, também retardam o esvaziamento gástrico e ajudam no controle glicêmico. Os efeitos variam conforme a classe e a pessoa."],
+    ["Para quem são indicados?", "Podem integrar o tratamento da obesidade ou do sobrepeso com comorbidades, sempre junto a mudanças de estilo de vida e avaliação médica. Gestantes e lactantes não devem utilizá-los. Para certas classes, histórico pessoal ou familiar de carcinoma medular de tireoide ou NEM-2 é contraindicação. Transtornos alimentares ativos exigem avaliação específica; o uso puramente estético não é indicação."],
+    ["Como cuidar do músculo?", "Um aporte proteico adequado, distribuído ao longo do dia conforme orientação individual, ajuda a preservar a massa magra. Treino de força regular e acompanhamento da composição corporal por bioimpedância permitem ajustar a nutroterapia ao longo do tratamento."]
+  ],
+  "guide_disclaimer": "Conteúdo educativo: não substitui consulta, diagnóstico ou prescrição. Indicações, contraindicações, riscos e acompanhamento devem ser definidos individualmente pelo médico.",
+  "faq": {
+    "convenio": {
+      "q": "Atende convênio ou só particular?",
+      "a": "As modalidades de atendimento podem variar conforme o local. Para consultas particulares, é possível solicitar recibo ou nota fiscal para pedir reembolso ao seu convênio, conforme as regras do seu plano.",
+      "link": ["Consultar pelo WhatsApp", "geral"]
+    },
+    "levar": {
+      "q": "O que devo levar na primeira consulta?",
+      "a": "Exames recentes que você tiver, a lista de medicamentos e suplementos em uso e, se possível, o questionário já preenchido."
+    },
+    "duracao": {
+      "q": "Quanto tempo dura a primeira consulta?",
+      "a": "De 30 a 45 minutos."
+    },
+    "telemedicina": {
+      "q": "Como funciona a telemedicina?",
+      "a": "A consulta é feita por vídeo. Você pode enviar exames previamente para análise. Quando indicada, a receita digital é válida em todo o Brasil. A avaliação é adaptada à distância: não há bioimpedância durante a consulta remota, e outras informações clínicas orientam o acompanhamento.",
+      "link": ["Perguntar sobre telemedicina", "telemedicina"]
+    },
+    "valor": {
+      "q": "Qual o valor da consulta?",
+      "a": "Os valores e as modalidades disponíveis são informados pelo WhatsApp. Em consultas particulares, você pode solicitar recibo ou nota fiscal e verificar a possibilidade de reembolso diretamente com seu convênio.",
+      "link": ["Consultar valores pelo WhatsApp", "geral"]
+    },
+    "preparo": {
+      "q": "A bioimpedanciometria precisa de algum preparo antes da consulta?",
+      "a": "Para uma medida mais consistente, evite treino intenso nas 12 horas anteriores e álcool nas 24 horas anteriores. Mantenha a hidratação habitual e procure ficar de 2 a 3 horas sem refeição pesada antes do exame. Se houver alguma condição específica, confirme as orientações ao agendar."
+    }
+  }
+}

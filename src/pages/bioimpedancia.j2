@@ -1,0 +1,84 @@
+{% extends 'layout.j2' %}
+{% block content %}
+ <section class="section-pad overflow-hidden">
+  <div class="shell">
+   {{ m.breadcrumb('Bioimpedância') }}
+   <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
+    <div>
+     <p class="eyebrow mb-5">Bioimpedanciometria</p>
+     <h1 class="mb-7 text-[#2C3A66]">Bioimpedância em Santos e Praia Grande</h1>
+     <p class="mb-4 max-w-[39rem] font-serif text-[1.1875rem] text-[#2C3A66]">A balança não conta a história toda.</p>
+     <p class="mb-8 max-w-[39rem]">O peso é a soma de tudo: músculo, gordura, água, ossos e órgãos. A bioimpedância separa essas partes e mostra o que realmente mudou. É um exame rápido e indolor, feito na própria consulta.</p>
+     <div class="hero-actions flex flex-wrap gap-3">
+      {{ m.wa_button('bioimpedancia', 'Agendar consulta', icon=true) }}<a class="button button-outline" href="#preparo">Ver o preparo</a>
+     </div>
+    </div>
+    <div>
+     {{ m.bio_phone() }}
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+   <div>
+    <h2 class="mb-6 text-[#2C3A66]">O que a bioimpedância mostra</h2>
+    <p>Em vez de um único número, o exame descreve a composição corporal: quanto do seu peso é músculo, gordura e água, além de uma estimativa da energia que o corpo gasta em repouso.</p>
+   </div>
+   {{ m.bio_list() }}
+  </div>
+ </section>
+
+ <section id="preparo" class="section-pad">
+  <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+   <div>
+    <h2 class="mb-6 text-[#2C3A66]">Como se preparar para o exame</h2>
+    <p>Alguns cuidados simples deixam a medida mais consistente. Se houver alguma condição específica, confirme as orientações ao agendar.</p>
+   </div>
+   <ol class="space-y-3">
+    <li class="card p-5">1 Evite treino intenso nas 12 horas anteriores.</li>
+    <li class="card p-5">2 Evite álcool nas 24 horas anteriores.</li>
+    <li class="card p-5">3 Mantenha a hidratação habitual.</li>
+    <li class="card p-5">4 Procure ficar de 2 a 3 horas sem refeição pesada antes do exame.</li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-10 text-[#2C3A66]">Para que serve na prática</h2>
+   <div class="grid gap-5 md:grid-cols-2">
+    <article class="card p-7">
+     <h3 class="mb-4 text-[#2C3A66]">Ganho de massa magra</h3>
+     <p>A bioimpedância mostra quanto músculo você tem e onde está. A partir daí, ajustamos proteínas, energia e estratégia ao seu objetivo.</p>
+    </article>
+    <article class="card p-7">
+     <h3 class="mb-4 text-[#2C3A66]">Peso normal, gordura elevada</h3>
+     <p>Uma pessoa com IMC normal pode ter pouca massa muscular e gordura corporal elevada. Por isso avaliamos a composição corporal, e não só o peso.</p>
+    </article>
+    <article class="card p-7">
+     <h3 class="mb-4 text-[#2C3A66]">Acompanhar a evolução</h3>
+     <p>No <a class="text-link" href="{{ root }}#projeto-90-dias">Projeto 90 Dias</a>, a reavaliação compara, com dados, a evolução de exames, composição corporal e sintomas.</p>
+    </article>
+    <article class="card p-7">
+     <h3 class="mb-4 text-[#2C3A66]">Durante o tratamento da obesidade</h3>
+     <p>Treino de força regular e acompanhamento da composição corporal por bioimpedância permitem ajustar a nutroterapia ao longo do tratamento. <a class="text-link" href="{{ root }}medicamentos-antiobesidade/">Leia o guia sobre medicamentos antiobesidade</a>.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="onde-fazer" class="section-pad">
+  <div class="shell">
+   <h2 class="mb-4 text-[#2C3A66]">Onde fazer a bioimpedância</h2>
+   <p class="mb-10 max-w-2xl">O exame é feito no local, durante a consulta, nestes endereços:</p>
+   <div class="grid gap-5 md:grid-cols-2">
+    {{ m.location_card('praia_grande', title_href=root ~ 'endocrinologista-nutrologo-praia-grande/', anchor=false) }}
+    {{ m.location_card('mendonca_costa', title_href=root ~ 'endocrinologista-nutrologo-santos/', anchor=false) }}
+   </div>
+  </div>
+ </section>
+
+ {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre a bioimpedância', cls='section-pad bg-white') }}
+{% endblock %}

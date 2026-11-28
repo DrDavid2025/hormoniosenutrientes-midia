@@ -1,0 +1,100 @@
+/* Fonte do CSS do site. O arquivo publicado (assets/css/site.css) é gerado por tools/build.py. */
+
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/dm-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/fraunces-latin.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/fraunces-italic-latin.woff2") format("woff2")}
+/* Fontes de reserva com as mesmas medidas: o texto não "pula" quando a fonte definitiva carrega. */
+@font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Roboto");size-adjust:103.59%;ascent-override:95.76%;descent-override:29.93%;line-gap-override:0%}
+@font-face{font-family:"Fraunces Fallback";src:local("Times New Roman"),local("Noto Serif");size-adjust:115.72%;ascent-override:84.51%;descent-override:22.04%;line-gap-override:0%}
+
+@tailwind base;
+
+:root{--navy:#2C3A66;--cream:#F7F4EE;--terra:#9A5B34;--line:#E7E1D7;--ink:#24304A;--muted:#5A6377}
+/* Escala do texto igual à do site original: 12px no celular até 16px em telas de 1366px ou mais. */
+html{font-size:clamp(.75rem,.639rem + .4228vw,1rem);scroll-behavior:smooth;scroll-padding-top:88px}
+body{width:100%;margin:0;background:var(--cream);color:var(--ink);line-height:normal}
+h1,h2,h3{font-family:Fraunces,"Fraunces Fallback",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:normal}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.1875rem}
+p{line-height:normal}
+picture{display:contents}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+[hidden]{display:none!important}
+
+@tailwind components;
+
+/* ---------- estrutura ---------- */
+.shell{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3.5rem)}
+.section-pad{padding-block:clamp(4rem,8vw,8rem)}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:80;background:var(--navy);color:#fff;padding:.7rem 1rem;border-radius:.6rem;text-decoration:none}
+.skip-link:focus{top:1rem}
+
+/* ---------- texto ---------- */
+.eyebrow{font-family:"DM Sans","DM Sans Fallback",ui-sans-serif,system-ui,sans-serif;font-size:1rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);line-height:normal}
+.brand-name{font-family:Fraunces,"Fraunces Fallback",Georgia,serif;font-weight:600}
+.number{font:2rem Fraunces,"Fraunces Fallback",Georgia,serif;color:var(--terra)}
+.nav-link{font-size:.85rem;font-weight:600;line-height:1.5;text-decoration:none;color:var(--navy);white-space:nowrap}
+.nav-link:hover{text-decoration:underline;text-underline-offset:5px}
+.text-link{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.text-link:hover{color:var(--terra)}
+.title-link{color:inherit;text-decoration:none}
+.title-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.85rem;color:var(--muted)}
+.breadcrumb a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.label-caps{text-transform:uppercase}
+.prose-block > p + p{margin-top:1rem}
+
+/* ---------- botões e cartões ---------- */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;font-weight:400;line-height:normal;text-align:center;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-2px)}
+.button-primary{background:var(--navy);color:#fff}.button-primary:hover{background:#172448}
+.button-outline{border:1px solid var(--navy);color:var(--navy)}.button-outline:hover{background:#E9ECF3}
+.button-light{background:#fff;color:var(--navy)}.button-light:hover{background:#F1EADD}
+.card{background:#fff;border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #24304a18}
+.photo{width:100%;height:100%;object-fit:cover;background:#E8E2D8}
+.card .photo{transition:transform .4s}.card:hover .photo{transform:scale(1.035)}
+.tag{display:inline-block;border-radius:999px;line-height:normal}
+
+/* ---------- perguntas frequentes ---------- */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.3rem 0;color:var(--navy)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--terra)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 1rem 1.2rem 0}
+
+/* ---------- faixa de vídeo ---------- */
+.video-media{position:relative;width:100%;aspect-ratio:1366/600;background:var(--navy)}
+.video-media video{display:block;width:100%;height:100%;object-fit:cover}
+.video-control{position:absolute;bottom:1rem;z-index:2;display:inline-flex;align-items:center;gap:.4rem;border:1px solid #fff;border-radius:999px;background:#141c32b8;color:#fff;padding:.65rem 1rem;font:600 .85rem "DM Sans","DM Sans Fallback",ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+#video-sound-toggle{right:1rem}#video-play-toggle{left:1rem}.video-control:hover{background:#141c32}
+
+/* ---------- ilustração da bioimpedância ---------- */
+.bio-device{width:236px;max-width:100%;margin:2rem auto 0;padding:9px;border-radius:38px;background:#1E2638;box-shadow:0 22px 44px #24304a33;animation:bioFloat 6s ease-in-out infinite}
+.bio-screen{min-height:348px;border-radius:30px;background:#FBF8F3;padding:20px 15px;color:var(--navy);line-height:1.5}
+:where(.bio-screen) p{line-height:1.7}
+.bio-screen .eyebrow{font-size:9px;font-weight:700;line-height:1.7}
+.bio-scene{display:none;animation:bioEnter .5s both}.bio-scene.active{display:block}
+.bio-track{height:6px;background:#E7E1D7;border-radius:10px;overflow:hidden}
+.bio-fill{height:100%;background:var(--navy);border-radius:10px;animation:bioGrow 3.8s linear both}
+.bio-bars{height:112px;display:flex;gap:12px;align-items:end;border-bottom:1px solid var(--line)}
+.bio-bars span{flex:1;background:#9CC9C2;border-radius:5px 5px 0 0;animation:bioEnter .8s both}
+.bio-ring{width:132px;height:132px;margin:12px auto;border-radius:50%;background:conic-gradient(#C4873E 0 33%,#EBD3B1 33% 38%,#EFE8DC 38%);display:grid;place-items:center}
+.bio-ring::before{content:"33,3%";width:104px;height:104px;border-radius:50%;background:#FBF8F3;display:grid;place-items:center;font:1.8rem Fraunces,"Fraunces Fallback",Georgia,serif}
+@keyframes bioFloat{50%{transform:translateY(-6px)}}
+@keyframes bioEnter{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes bioGrow{from{width:0}to{width:100%}}
+
+/* ---------- abas e WhatsApp flutuante ---------- */
+.app-tab[aria-selected=true]{background:var(--navy);color:#fff}
+.app-tab[aria-selected=false]{background:#F7F4EE;color:var(--navy)}
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:60;box-shadow:0 8px 24px #24304a40}
+
+/* ---------- responsivo ---------- */
+@media(max-width:1023px){#desktop-nav{display:none}#mobile-menu:not(.hidden){display:flex}}
+@media(min-width:1024px){#menu-toggle,#mobile-menu,#mobile-cta{display:none!important}}
+@media(max-width:639px){.video-media{aspect-ratio:16/10}.video-control{font-size:.72rem;padding:.5rem .7rem}.hero-actions .button{padding:.7rem 1rem}.float-wa{right:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.bio-device{animation:none}}
+@media print{.float-wa,#video-strip,#menu-toggle,#mobile-cta,.skip-link{display:none!important}header{position:static!important}}
+
+@tailwind utilities;
