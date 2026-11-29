@@ -45,6 +45,8 @@ azul `#2C3A66`, creme `#F7F4EE`, terracota `#9A5B34`. O tamanho base do texto é
 
 Desde 28/11/2026 o domínio oficial `hormoniosenutrientes.com.br` aponta para este site (DNS
 na GoDaddy → GitHub Pages). O arquivo `CNAME` na raiz registra o domínio no GitHub: **nunca
-apague nem altere esse arquivo** (`tools/check.py` confere). O endereço
+apague nem altere esse arquivo** (`tools/check.py` confere). Única exceção: reiniciar a
+emissão do certificado HTTPS, conforme `docs/PUBLICACAO.md` — remover o arquivo num commit e
+recriá-lo no commit seguinte, sem intervalo (entre os dois o `check.py` acusa a falta). O endereço
 `drdavid2025.github.io/hormoniosenutrientes-midia/` só redireciona para o domínio oficial.
 Registros de DNS, como voltar atrás e conferências pendentes: `docs/PUBLICACAO.md`.

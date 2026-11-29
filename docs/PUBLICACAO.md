@@ -45,8 +45,12 @@ A volta leva até 1 hora para valer em toda a internet (TTL dos registros).
 1. **HTTPS**: abrir `https://hormoniosenutrientes.com.br/` e
    `https://www.hormoniosenutrientes.com.br/` (o segundo deve redirecionar para o primeiro).
    Em GitHub → repositório → Settings → Pages, a opção **Enforce HTTPS** deve ficar marcada.
-   Se o certificado não aparecer, clicar em *Remove* ao lado do domínio, digitar de novo e
-   salvar — isso reinicia a emissão.
+   Se o certificado não aparecer, é preciso remover e recadastrar o domínio — isso reinicia a
+   emissão (o GitHub só confere o DNS no momento em que o domínio é cadastrado). Há dois jeitos:
+   pelo site (Settings → Pages → *Remove* ao lado do domínio, digitar de novo e salvar) ou por
+   commits (apagar o arquivo `CNAME`, esperar a publicação e recriá-lo em seguida). Entre um
+   passo e outro o endereço oficial fica fora do ar por 1 a 2 minutos. Foi o que se fez em
+   28/11/2026, logo depois da troca de DNS.
 2. **Google Search Console**:
    - **Inspeção de URL** → `https://hormoniosenutrientes.com.br/` → *Testar URL publicada* →
      conferir que o HTML já traz o texto do site → **Solicitar indexação**. Repetir para as
