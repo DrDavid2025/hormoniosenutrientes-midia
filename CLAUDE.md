@@ -43,6 +43,8 @@ azul `#2C3A66`, creme `#F7F4EE`, terracota `#9A5B34`. O tamanho base do texto é
 
 ## Publicação e domínio
 
-Roteiro completo em `docs/PUBLICACAO.md`. O arquivo `CNAME` só deve ser criado no momento da
-troca de DNS (com ele, o endereço de teste `drdavid2025.github.io/hormoniosenutrientes-midia/`
-passa a redirecionar para o domínio oficial).
+Desde 28/11/2026 o domínio oficial `hormoniosenutrientes.com.br` aponta para este site (DNS
+na GoDaddy → GitHub Pages). O arquivo `CNAME` na raiz registra o domínio no GitHub: **nunca
+apague nem altere esse arquivo** (`tools/check.py` confere). O endereço
+`drdavid2025.github.io/hormoniosenutrientes-midia/` só redireciona para o domínio oficial.
+Registros de DNS, como voltar atrás e conferências pendentes: `docs/PUBLICACAO.md`.

@@ -190,6 +190,9 @@ for required in ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.web
                  "assets/img/og-dr-david-brito-jr.jpg", "video/faixa-na-sua-rotina-v2.mp4", "video/faixa-poster.jpg"):
     if not (ROOT / required).exists():
         errors.append(f"arquivo ausente: {required}")
+cname = ROOT / "CNAME"
+if not cname.exists() or cname.read_text(encoding="utf-8").strip() != ORIGIN.split("//", 1)[1]:
+    errors.append("arquivo CNAME ausente ou diferente do domínio oficial (não apagar nem alterar)")
 for html in ROOT.glob("**/*.html"):
     if "node_modules" in html.parts or "src" in html.parts or html.name == "404.html":
         continue

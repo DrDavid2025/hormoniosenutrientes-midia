@@ -1,55 +1,61 @@
-# Como colocar o site novo no ar (troca do domínio)
+# Publicação e domínio
 
-Situação em 28/11/2026: o domínio `hormoniosenutrientes.com.br` aponta para o Canva
-(registro A `103.169.142.0`). O DNS é administrado na **GoDaddy** (servidores
-`ns37/ns38.domaincontrol.com`). O site novo fica neste repositório e é publicado pelo
-GitHub Pages.
+## Situação atual
 
-## Antes de começar — riscos
+Desde **28/11/2026, 21h27 (horário de Brasília)**, o endereço `hormoniosenutrientes.com.br`
+aponta para este site, publicado pelo **GitHub Pages** a partir da raiz da branch `main`.
+Antes disso ele apontava para o Canva. O DNS é administrado na **GoDaddy** (servidores
+`ns37/ns38.domaincontrol.com`).
 
-- **Alguns minutos de aviso de segurança.** O GitHub só emite o certificado HTTPS depois que
-  o domínio já aponta para ele. Entre a troca do DNS e a emissão (em geral 5 a 30 minutos;
-  o GitHub fala em até 24 h no pior caso), quem abrir o site pode ver um alerta de
-  "conexão não segura". Faça a troca em horário de pouco movimento (noite ou domingo).
-- **É reversível.** Para voltar atrás: recoloque os registros antigos (A `@` e A `www`
-  → `103.169.142.0`) e apague o domínio personalizado no GitHub. Para isso funcionar, **não
-  despublique o site no Canva** nas primeiras semanas.
-- **E-mail não é afetado**, desde que os registros **MX** e **TXT** não sejam alterados.
+O endereço de teste `drdavid2025.github.io/hormoniosenutrientes-midia/` agora apenas
+redireciona para o domínio oficial.
 
-## Passo a passo
+## Registros de DNS na GoDaddy
 
-1. **Publicar a versão de teste**: juntar a branch `site-otimizado` à `main`. Em 1 a 2 minutos
-   o site aparece em <https://drdavid2025.github.io/hormoniosenutrientes-midia/>. Revisar.
-2. **GitHub → repositório → Settings → Pages → Custom domain**: digitar
-   `hormoniosenutrientes.com.br` e clicar em **Save** (isso cria o arquivo `CNAME`).
-   A partir daqui o endereço de teste passa a redirecionar para o domínio — por isso o
-   passo 3 deve vir logo em seguida.
-3. **GoDaddy → Meus produtos → Domínios → hormoniosenutrientes.com.br → DNS**:
+Só dois registros foram alterados (e três criados):
 
-   | Tipo | Nome | Valor | Ação |
-   |---|---|---|---|
-   | A | @ | 103.169.142.0 | **apagar** |
-   | A | @ | 185.199.108.153 | criar |
-   | A | @ | 185.199.109.153 | criar |
-   | A | @ | 185.199.110.153 | criar |
-   | A | @ | 185.199.111.153 | criar |
-   | A | www | 103.169.142.0 | **apagar** |
-   | CNAME | www | drdavid2025.github.io | criar |
-   | MX, TXT (SPF, google-site-verification) | — | — | **não mexer** |
+| Nome | Antes (Canva) | Agora (GitHub Pages) |
+|---|---|---|
+| `@` | A `103.169.142.0` | A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `www` | A `103.169.142.0` | CNAME `drdavid2025.github.io` |
 
-   TTL: 600 segundos (ou "1/2 hora"). O registro TXT `canva-domain-verify` pode ficar.
-4. **Aguardar** e, de volta em Settings → Pages, marcar **Enforce HTTPS** assim que a opção
-   ficar disponível.
-5. **Conferir**: abrir `https://hormoniosenutrientes.com.br/` e
-   `https://www.hormoniosenutrientes.com.br/` (deve redirecionar para o endereço sem www).
+Todos com TTL de 1 hora. **Não foram tocados** (e não devem ser): NS, SOA, os dois MX
+(`smtp.secureserver.net` e `mailstore1.secureserver.net`), os três TXT (SPF,
+`google-site-verification` e `canva-domain-verify`), os CNAME `email` e `_domainconnect` e o
+SRV `_autodiscover`. É deles que dependem o e-mail e o Search Console.
 
-## Logo depois da troca — Google Search Console
+## Cuidados
 
-1. **Inspeção de URL** → `https://hormoniosenutrientes.com.br/` → *Testar URL publicada* →
-   conferir que o HTML já traz o texto do site → **Solicitar indexação**. Repetir para as
-   páginas novas (Santos, Praia Grande, bioimpedância, telemedicina, emagrecimento, guia).
-2. **Sitemaps** → enviar `https://hormoniosenutrientes.com.br/sitemap.xml`.
-3. **Indexação → Páginas → "Excluída pela tag noindex"** → *Validar correção*.
+- **Nunca apagar nem alterar o arquivo `CNAME`** da raiz do repositório. É ele que informa ao
+  GitHub qual é o domínio do site. Sem ele o endereço oficial sai do ar e, enquanto o DNS
+  apontar para o GitHub, outra pessoa poderia associar o domínio a outro site.
+- **Manter o site publicado no Canva por algumas semanas.** É o que permite voltar atrás.
+- O certificado de segurança (HTTPS) é emitido e renovado sozinho pelo GitHub.
+
+## Como voltar atrás
+
+1. GoDaddy → domínio → DNS: deixar um único registro A `@` com `103.169.142.0` (apagar os
+   outros três) e trocar o `www` de volta para A `103.169.142.0`.
+2. Apagar o arquivo `CNAME` deste repositório (commit na `main`).
+
+A volta leva até 1 hora para valer em toda a internet (TTL dos registros).
+
+## Conferências depois da troca
+
+1. **HTTPS**: abrir `https://hormoniosenutrientes.com.br/` e
+   `https://www.hormoniosenutrientes.com.br/` (o segundo deve redirecionar para o primeiro).
+   Em GitHub → repositório → Settings → Pages, a opção **Enforce HTTPS** deve ficar marcada.
+   Se o certificado não aparecer, clicar em *Remove* ao lado do domínio, digitar de novo e
+   salvar — isso reinicia a emissão.
+2. **Google Search Console**:
+   - **Inspeção de URL** → `https://hormoniosenutrientes.com.br/` → *Testar URL publicada* →
+     conferir que o HTML já traz o texto do site → **Solicitar indexação**. Repetir para as
+     páginas novas (Santos, Praia Grande, bioimpedância, telemedicina, emagrecimento, guia).
+   - **Sitemaps** → enviar `https://hormoniosenutrientes.com.br/sitemap.xml`.
+   - **Indexação → Páginas → "Excluída pela tag noindex"** → *Validar correção*.
+3. **Proteção do domínio no GitHub** (recomendado): no perfil → Settings → Pages →
+   *Add a domain*, verificar `hormoniosenutrientes.com.br` com o registro TXT indicado. Isso
+   impede que outra conta use o domínio.
 
 ## Fora do site
 

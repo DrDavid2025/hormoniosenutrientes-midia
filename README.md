@@ -51,8 +51,9 @@ Se trocar uma foto em `src/img/`, rode também `node tools/build_images.mjs`.
 
 ## Publicação
 
-O site é servido pelo **GitHub Pages** a partir da raiz da branch `main`. O arquivo `CNAME`
-(quando existir) informa o domínio oficial. O passo a passo da troca de DNS está em
+O site é servido pelo **GitHub Pages** a partir da raiz da branch `main`, no endereço
+`hormoniosenutrientes.com.br` (desde 28/11/2026). O arquivo `CNAME` informa esse domínio ao
+GitHub e **não deve ser apagado**. Registros de DNS e como voltar atrás estão em
 [`docs/PUBLICACAO.md`](docs/PUBLICACAO.md).
 
 ## Créditos
