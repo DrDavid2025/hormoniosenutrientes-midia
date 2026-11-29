@@ -61,12 +61,25 @@ A volta leva até 1 hora para valer em toda a internet (TTL dos registros).
      oficial fica fora do ar por 1 a 2 minutos. Em 28/11/2026 esse caminho foi tentado antes,
      por commits, e não trouxe o certificado em 12 minutos.
    - Com o certificado emitido, marcar **Enforce HTTPS**.
-2. **Google Search Console**:
-   - **Inspeção de URL** → `https://hormoniosenutrientes.com.br/` → *Testar URL publicada* →
-     conferir que o HTML já traz o texto do site → **Solicitar indexação**. Repetir para as
-     páginas novas (Santos, Praia Grande, bioimpedância, telemedicina, emagrecimento, guia).
-   - **Sitemaps** → enviar `https://hormoniosenutrientes.com.br/sitemap.xml`.
-   - **Indexação → Páginas → "Excluída pela tag noindex"** → *Validar correção*.
+2. **Google Search Console** — feito em 28/11/2026, entre 22h39 e 22h50:
+   - A propriedade é do tipo prefixo de URL (`https://hormoniosenutrientes.com.br/`) e fica na
+     **conta Google pessoal (Gmail) do Dr. David**, não na conta do consultório. Se o Chrome
+     abrir o Search Console pedindo login da outra conta, trocar de conta no canto superior
+     direito (ou usar `/u/1/` no endereço). A posse é verificada pelo registro TXT
+     `google-site-verification` do DNS — mais um motivo para não apagá-lo.
+   - **Inspeção de URL**: o teste ao vivo da página inicial já mostrou o site novo (canônico
+     declarado, indexação permitida, vídeo detectado) e o da página de bioimpedância reconheceu
+     os dados estruturados (1 item válido em "indicadores de localização"). Foi pedida a
+     indexação das 8 páginas; todas entraram na fila de rastreamento prioritário.
+   - **Sitemaps**: `sitemap.xml` reenviado — *Processado*, 8 páginas encontradas (antes, 1).
+   - **Indexação → Páginas → "Excluída pela tag noindex"**: a página afetada era a inicial
+     (rastreio de 20/11/2026). A validação já tinha sido iniciada em 26/11/2026 e estava
+     *pendente*; não havia mais nada a clicar. Em 26/11 o Google voltou a indexar a página
+     inicial, mas ainda na versão antiga (Canva), quase sem texto.
+   - **Para conferir em alguns dias**: Indexação → Páginas deve passar a mostrar as 8 páginas
+     como indexadas e a validação como aprovada. Os relatórios chegam com dias de atraso.
+   - Para pedir nova leitura de uma página que mudou bastante: caixa *Inspecionar qualquer URL*
+     → colar o endereço → **Solicitar indexação** (há limite diário de pedidos).
 3. **Proteção do domínio no GitHub** (recomendado): no perfil → Settings → Pages →
    *Add a domain*, verificar `hormoniosenutrientes.com.br` com o registro TXT indicado. Isso
    impede que outra conta use o domínio.

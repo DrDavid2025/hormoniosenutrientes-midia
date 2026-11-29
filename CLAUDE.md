@@ -51,4 +51,8 @@ arquivo num commit e recriá-lo no commit seguinte, sem intervalo (entre os dois
 acusa a falta). Antes disso, usar o botão *Check again* em Settings → Pages, que não tira o site
 do ar e foi o que resolveu em 28/11/2026. O HTTPS está ativo e forçado (*Enforce HTTPS*). O endereço
 `drdavid2025.github.io/hormoniosenutrientes-midia/` só redireciona para o domínio oficial.
+Google Search Console: a propriedade é `https://hormoniosenutrientes.com.br/` (prefixo de URL),
+fica na conta Google pessoal do Dr. David (não na do consultório) e é verificada pelo registro
+TXT `google-site-verification` do DNS; em 28/11/2026 o sitemap foi reenviado e a indexação das
+8 páginas, pedida.
 Registros de DNS, como voltar atrás e conferências pendentes: `docs/PUBLICACAO.md`.
