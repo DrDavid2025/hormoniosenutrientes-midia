@@ -7,6 +7,11 @@ aponta para este site, publicado pelo **GitHub Pages** a partir da raiz da branc
 Antes disso ele apontava para o Canva. O DNS é administrado na **GoDaddy** (servidores
 `ns37/ns38.domaincontrol.com`).
 
+O certificado de segurança (HTTPS) foi emitido no mesmo dia, às 22h13, e a opção **Enforce
+HTTPS** está ligada desde as 22h17: quem digita `http://` ou `www.` é levado para
+`https://hormoniosenutrientes.com.br/`. Em Settings → Pages o GitHub mostra
+*DNS check successful*.
+
 O endereço de teste `drdavid2025.github.io/hormoniosenutrientes-midia/` agora apenas
 redireciona para o domínio oficial.
 
@@ -42,15 +47,20 @@ A volta leva até 1 hora para valer em toda a internet (TTL dos registros).
 
 ## Conferências depois da troca
 
-1. **HTTPS**: abrir `https://hormoniosenutrientes.com.br/` e
-   `https://www.hormoniosenutrientes.com.br/` (o segundo deve redirecionar para o primeiro).
-   Em GitHub → repositório → Settings → Pages, a opção **Enforce HTTPS** deve ficar marcada.
-   Se o certificado não aparecer, é preciso remover e recadastrar o domínio — isso reinicia a
-   emissão (o GitHub só confere o DNS no momento em que o domínio é cadastrado). Há dois jeitos:
-   pelo site (Settings → Pages → *Remove* ao lado do domínio, digitar de novo e salvar) ou por
-   commits (apagar o arquivo `CNAME`, esperar a publicação e recriá-lo em seguida). Entre um
-   passo e outro o endereço oficial fica fora do ar por 1 a 2 minutos. Foi o que se fez em
-   28/11/2026, logo depois da troca de DNS.
+1. **HTTPS** — conferido em 28/11/2026: `https://hormoniosenutrientes.com.br/` abre com
+   cadeado, `https://www.hormoniosenutrientes.com.br/` redireciona para ele e, em GitHub →
+   repositório → Settings → Pages, aparecem *DNS check successful* e **Enforce HTTPS** marcado.
+   Se um dia o certificado faltar (por exemplo, depois de mexer no DNS):
+   - **Primeiro**, em Settings → Pages, clicar em **Check again** ao lado do aviso
+     *DNS check unsuccessful*. O GitHub confere o DNS de novo e pede o certificado, sem tirar o
+     site do ar. Foi o que resolveu em 28/11/2026: o aviso tinha ficado parado mesmo com o DNS
+     já correto e, depois do clique, o cadeado apareceu em cerca de 1 minuto.
+   - **Só se isso não bastar**, remover e recadastrar o domínio: pelo site (Settings → Pages →
+     *Remove* ao lado do domínio, digitar de novo e salvar) ou por commits (apagar o arquivo
+     `CNAME`, esperar a publicação e recriá-lo em seguida). Entre um passo e outro o endereço
+     oficial fica fora do ar por 1 a 2 minutos. Em 28/11/2026 esse caminho foi tentado antes,
+     por commits, e não trouxe o certificado em 12 minutos.
+   - Com o certificado emitido, marcar **Enforce HTTPS**.
 2. **Google Search Console**:
    - **Inspeção de URL** → `https://hormoniosenutrientes.com.br/` → *Testar URL publicada* →
      conferir que o HTML já traz o texto do site → **Solicitar indexação**. Repetir para as
