@@ -149,10 +149,13 @@
 {% macro services_list() -%}
 <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
  {%- for s in site.services %}
- <article class="card p-6">
+ <article class="card flex flex-col p-6">
   <span class="number">{{ '%02d'|format(loop.index) }}</span>
   <h3 class="my-3 text-[#2C3A66]">{% if s.page is defined and s.page != page.path %}<a class="title-link" href="{{ root }}{{ s.page }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3>
   <p>{{ s.body }}</p>
+  {%- if s.page is defined and s.page != page.path %}
+  <a class="text-link mt-auto self-start pt-4 text-sm" href="{{ root }}{{ s.page }}">Saiba mais</a>
+  {%- endif %}
  </article>
  {%- endfor %}
 </div>
@@ -189,6 +192,20 @@
     <p>{{ it[2] }}</p>
    </article>
    {%- endfor %}
+  </div>
+ </div>
+</section>
+{%- endmacro %}
+
+{% macro medical_note(refs) -%}
+<section class="py-10">
+ <div class="shell">
+  <div class="rounded-2xl border border-[#E7E1D7] bg-white p-6 text-sm text-[#5A6377]">
+   <p class="mb-2 text-[#2C3A66]"><strong>Conteúdo médico educativo</strong> · Escrito e revisado por {{ site.doctor.name }} ({{ site.doctor.crm }} · {{ site.doctor.rqe_endo }} · {{ site.doctor.rqe_nutro }}).</p>
+   <p class="mb-2">Este material tem caráter informativo e não substitui consulta médica individualizada, diagnóstico ou prescrição.</p>
+   {%- if refs %}
+   <p>Referências clínicas de apoio: {{ refs }}.</p>
+   {%- endif %}
   </div>
  </div>
 </section>

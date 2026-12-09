@@ -5,10 +5,10 @@
    {{ m.breadcrumb('Bioimpedância') }}
    <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
     <div>
-     <p class="eyebrow mb-5">Bioimpedanciometria</p>
+     <p class="eyebrow mb-5">Bioimpedanciometria · Santos e Praia Grande</p>
      <h1 class="mb-7 text-[#2C3A66]">Bioimpedância em Santos e Praia Grande</h1>
      <p class="mb-4 max-w-[39rem] font-serif text-[1.1875rem] text-[#2C3A66]">A balança não conta a história toda.</p>
-     <p class="mb-8 max-w-[39rem]">O peso é a soma de tudo: músculo, gordura, água, ossos e órgãos. A bioimpedância separa essas partes e mostra o que realmente mudou. É um exame rápido e indolor, feito na própria consulta.</p>
+     <p class="mb-8 max-w-[39rem]">O peso é a soma de tudo: músculo, gordura, água, ossos e órgãos. A bioimpedância separa essas partes e mostra o que realmente mudou. É um exame rápido, indolor e não invasivo, feito durante a própria consulta médica.</p>
      <div class="hero-actions flex flex-wrap gap-3">
       {{ m.wa_button('bioimpedancia', 'Agendar consulta', icon=true) }}<a class="button button-outline" href="#preparo">Ver o preparo</a>
      </div>
@@ -24,7 +24,8 @@
   <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
    <div>
     <h2 class="mb-6 text-[#2C3A66]">O que a bioimpedância mostra</h2>
-    <p>Em vez de um único número, o exame descreve a composição corporal: quanto do seu peso é músculo, gordura e água, além de uma estimativa da energia que o corpo gasta em repouso.</p>
+    <p class="mb-4">Em vez de um único número, o exame descreve a composição corporal detalhada: quanto do seu peso corresponde a músculo esquelético, gordura corporal, gordura visceral e água, além da estimativa da taxa metabólica basal.</p>
+    <p>Duas pessoas com o mesmo peso e o mesmo IMC podem ter riscos metabólicos muito diferentes — uma com boa massa magra e pouca gordura abdominal, outra com pouco músculo e excesso de gordura visceral.</p>
    </div>
    {{ m.bio_list() }}
   </div>
@@ -34,36 +35,37 @@
   <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
    <div>
     <h2 class="mb-6 text-[#2C3A66]">Como se preparar para o exame</h2>
-    <p>Alguns cuidados simples deixam a medida mais consistente. Se houver alguma condição específica, confirme as orientações ao agendar.</p>
+    <p class="mb-4">Como o equipamento analisa a condução de uma corrente elétrica suave e imperceptível pelos tecidos — influenciada pela água corporal —, alguns cuidados simples tornam as medições comparáveis entre uma consulta e outra.</p>
+    <p class="text-[#5A6377]"><strong>Atenção:</strong> pessoas com marca-passo cardíaco ou outros dispositivos eletrônicos implantados não devem fazer o exame. Gestantes também precisam avisar antes. Informe sempre qualquer condição especial no agendamento.</p>
    </div>
    <ol class="space-y-3">
-    <li class="card p-5">1 Evite treino intenso nas 12 horas anteriores.</li>
-    <li class="card p-5">2 Evite álcool nas 24 horas anteriores.</li>
-    <li class="card p-5">3 Mantenha a hidratação habitual.</li>
-    <li class="card p-5">4 Procure ficar de 2 a 3 horas sem refeição pesada antes do exame.</li>
+    <li class="card p-5">1 Evite treino intenso nas 12 horas anteriores ao exame.</li>
+    <li class="card p-5">2 Evite bebidas alcoólicas nas 24 horas anteriores.</li>
+    <li class="card p-5">3 Mantenha sua hidratação habitual (sem exagerar nem restringir água).</li>
+    <li class="card p-5">4 Procure ficar de 2 a 3 horas sem refeição pesada antes da consulta e esvazie a bexiga logo antes de subir no aparelho.</li>
    </ol>
   </div>
  </section>
 
  <section class="section-pad bg-white">
   <div class="shell">
-   <h2 class="mb-10 text-[#2C3A66]">Para que serve na prática</h2>
+   <h2 class="mb-10 text-[#2C3A66]">Para que serve na prática clínica</h2>
    <div class="grid gap-5 md:grid-cols-2">
     <article class="card p-7">
-     <h3 class="mb-4 text-[#2C3A66]">Ganho de massa magra</h3>
-     <p>A bioimpedância mostra quanto músculo você tem e onde está. A partir daí, ajustamos proteínas, energia e estratégia ao seu objetivo.</p>
+     <h3 class="mb-4 text-[#2C3A66]">Preservar e ganhar massa magra</h3>
+     <p>Permite medir a musculatura de braços, pernas e tronco, ajustando o aporte proteico, a energia e o treino de força para <a class="text-link" href="{{ root }}nutrologia-e-massa-magra/">hipertrofia ou prevenção da sarcopenia</a>.</p>
     </article>
     <article class="card p-7">
-     <h3 class="mb-4 text-[#2C3A66]">Peso normal, gordura elevada</h3>
-     <p>Uma pessoa com IMC normal pode ter pouca massa muscular e gordura corporal elevada. Por isso avaliamos a composição corporal, e não só o peso.</p>
+     <h3 class="mb-4 text-[#2C3A66]">Avaliar gordura visceral e risco metabólico</h3>
+     <p>Mesmo com IMC dentro da faixa considerada normal, o acúmulo de gordura visceral eleva o risco de <a class="text-link" href="{{ root }}diabetes-e-pre-diabetes/">resistência à insulina, diabetes</a> e alterações de colesterol.</p>
     </article>
     <article class="card p-7">
-     <h3 class="mb-4 text-[#2C3A66]">Acompanhar a evolução</h3>
-     <p>No <a class="text-link" href="{{ root }}#projeto-90-dias">Projeto 90 Dias</a>, a reavaliação compara, com dados, a evolução de exames, composição corporal e sintomas.</p>
+     <h3 class="mb-4 text-[#2C3A66]">Comparar ciclos reais de evolução</h3>
+     <p>Repetir o exame a cada 60 a 90 dias, no <a class="text-link" href="{{ root }}#projeto-90-dias">Projeto 90 Dias</a>, mostra se a mudança no peso veio de gordura perdida ou de músculo preservado, sem se confundir com oscilações diárias de líquido.</p>
     </article>
     <article class="card p-7">
-     <h3 class="mb-4 text-[#2C3A66]">Durante o tratamento da obesidade</h3>
-     <p>Treino de força regular e acompanhamento da composição corporal por bioimpedância permitem ajustar a nutroterapia ao longo do tratamento. <a class="text-link" href="{{ root }}medicamentos-antiobesidade/">Leia o guia sobre medicamentos antiobesidade</a>.</p>
+     <h3 class="mb-4 text-[#2C3A66]">Guiar o tratamento da obesidade</h3>
+     <p>Durante o <a class="text-link" href="{{ root }}emagrecimento-e-obesidade/">emagrecimento</a> — com ou sem <a class="text-link" href="{{ root }}medicamentos-antiobesidade/">medicamentos antiobesidade</a> —, a bioimpedância orienta ajustes finos na nutroterapia para proteger a massa muscular.</p>
     </article>
    </div>
   </div>
@@ -72,7 +74,7 @@
  <section id="onde-fazer" class="section-pad">
   <div class="shell">
    <h2 class="mb-4 text-[#2C3A66]">Onde fazer a bioimpedância</h2>
-   <p class="mb-10 max-w-2xl">O exame é feito no local, durante a consulta, nestes endereços:</p>
+   <p class="mb-10 max-w-2xl">O exame é feito no local, durante a consulta médica, nestes dois endereços:</p>
    <div class="grid gap-5 md:grid-cols-2">
     {{ m.location_card('praia_grande', title_href=root ~ 'endocrinologista-nutrologo-praia-grande/', anchor=false) }}
     {{ m.location_card('mendonca_costa', title_href=root ~ 'endocrinologista-nutrologo-santos/', anchor=false) }}
@@ -81,4 +83,6 @@
  </section>
 
  {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre a bioimpedância', cls='section-pad bg-white') }}
+
+ {{ m.medical_note('Diretrizes da Associação Brasileira de Nutrologia (ABRAN) e European Society for Clinical Nutrition and Metabolism (ESPEN)') }}
 {% endblock %}

@@ -4,50 +4,70 @@
   <div class="shell">
    {{ m.breadcrumb('Medicamentos antiobesidade') }}
    <div class="max-w-3xl">
-    <p class="eyebrow mb-5">Guia gratuito</p>
-     <h1 class="mb-7 text-[#2C3A66]">Curiosidades sobre medicamentos antiobesidade</h1>
-    <p class="mb-4">Como esses medicamentos agem no corpo? Quem pode se beneficiar, e quem não deve usar? Como preservar a massa muscular durante o tratamento?</p>
-    <p class="text-[#5A6377]">Guia educativo escrito pelo {{ site.doctor.name }}, médico endocrinologista e nutrólogo · {{ site.doctor.crm }} · {{ site.doctor.rqe_endo }} · {{ site.doctor.rqe_nutro }}.</p>
+    <p class="eyebrow mb-5">Guia gratuito · Conteúdo educativo</p>
+    <h1 class="mb-7 text-[#2C3A66]">Curiosidades sobre medicamentos antiobesidade</h1>
+    <p class="mb-4">Como as classes modernas de medicamentos para obesidade agem no corpo? Quem pode se beneficiar, quem não deve usar e como proteger a massa muscular ao longo do tratamento?</p>
+    <p class="text-[#5A6377]">Escrito por {{ site.doctor.name }}, médico endocrinologista e nutrólogo · {{ site.doctor.crm }} · {{ site.doctor.rqe_endo }} · {{ site.doctor.rqe_nutro }}.</p>
    </div>
   </div>
  </section>
 
  <section class="section-pad bg-white">
   <div class="shell">
+   <h2 class="mb-8 text-[#2C3A66]">Os três pontos essenciais antes de começar</h2>
    <div class="grid gap-6 lg:grid-cols-3">
     {%- for g in site.guide %}
     <article class="rounded-2xl bg-[#F7F4EE] p-6">
-     <h2 class="mb-4 text-[1.1875rem] text-[#2C3A66]">{{ loop.index }}. {{ g[0] }}</h2>
+     <h3 class="mb-4 text-[#2C3A66]">{{ loop.index }}. {{ g[0] }}</h3>
      <p>{{ g[1] }}</p>
     </article>
     {%- endfor %}
    </div>
    <p class="my-7 text-[#5A6377]">{{ site.guide_disclaimer }}</p>
-   {{ m.wa_button('geral', 'Agendar avaliação pelo WhatsApp') }}
+   {{ m.wa_button('emagrecimento', 'Agendar avaliação médica') }}
   </div>
  </section>
 
  <section class="section-pad">
   <div class="shell">
-   <h2 class="mb-10 text-[#2C3A66]">Para entender melhor</h2>
+   <h2 class="mb-4 text-[#2C3A66]">Principais classes estudadas na medicina da obesidade</h2>
+   <p class="mb-10 max-w-3xl">Não existe um único medicamento ideal para todas as pessoas. A escolha depende do histórico clínico, de comorbidades (como diabetes ou dislipidemia), de contraindicações e da tolerabilidade individual.</p>
    <div class="grid gap-5 md:grid-cols-2">
     <article class="card p-7">
-     <p class="eyebrow mb-3">{{ site.curiosities[2].label }}</p>
-     <h3 class="mb-4 text-[#2C3A66]">{{ site.curiosities[2].title }}</h3>
-     <p>{{ site.curiosities[2].body }}</p>
+     <p class="eyebrow mb-3">Via incretínica</p>
+     <h3 class="mb-3 text-[#2C3A66]">Agonistas de GLP-1 e duplos agonistas GIP/GLP-1</h3>
+     <p>Atuam em receptores envolvidos na comunicação entre intestino, pâncreas e cérebro. Auxiliam na redução do apetite e do chamado ruído alimentar, desaceleram o esvaziamento gástrico e podem beneficiar o controle glicêmico quando há alterações associadas.</p>
     </article>
     <article class="card p-7">
-     <p class="eyebrow mb-3">{{ site.curiosities[3].label }}</p>
-     <h3 class="mb-4 text-[#2C3A66]">{{ site.curiosities[3].title }}</h3>
-     <p>{{ site.curiosities[3].body }}</p>
+     <p class="eyebrow mb-3">Outras vias terapêuticas</p>
+     <h3 class="mb-3 text-[#2C3A66]">Moduladores centrais e inibidores de absorção</h3>
+     <p>Existem ainda classes que atuam em neurotransmissores ligados à saciedade e ao controle de impulsos alimentares, bem como medicações que reduzem a absorção intestinal de parte da gordura ingerida. Cada opção tem perfil próprio de eficácia e segurança.</p>
     </article>
    </div>
   </div>
  </section>
 
+ <section class="section-pad bg-white">
+  <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+   <div>
+    <h2 class="mb-5 text-[#2C3A66]">Por que o acompanhamento médico e a nutroterapia fazem diferença</h2>
+    <p>O medicamento é apenas uma ferramenta dentro de um cuidado mais amplo. Sem estratégia alimentar, hidratação, treino de força e acompanhamento clínico, aumentam as chances de efeitos adversos, perda de massa muscular e reganho de peso após a suspensão.</p>
+   </div>
+   <ul class="rounded-[1.5rem] bg-[#F7F4EE] p-6 sm:p-9">
+    <li class="border-t border-[#E7E1D7] py-4"><strong class="text-[#2C3A66]">Titulação individualizada:</strong> o ajuste gradual de doses reduz sintomas gastrointestinais como náuseas ou constipação.</li>
+    <li class="border-t border-[#E7E1D7] py-4"><strong class="text-[#2C3A66]">Proteína e força muscular:</strong> a redução do apetite exige atenção redobrada para atingir a meta proteica diária e preservar massa magra, acompanhada pela <a class="text-link" href="{{ root }}bioimpedancia/">bioimpedância</a>.</li>
+    <li class="border-y border-[#E7E1D7] py-4"><strong class="text-[#2C3A66]">Plano de longo prazo:</strong> como a obesidade é uma doença crônica, planejar a manutenção de hábitos e reavaliações periódicas é tão importante quanto a fase inicial.</li>
+   </ul>
+  </div>
+ </section>
+
+ {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre medicamentos antiobesidade') }}
+
+ {{ m.medical_note('Diretrizes da Associação Brasileira para o Estudo da Obesidade e da Síndrome Metabólica (ABESO) e Sociedade Brasileira de Endocrinologia e Metabologia (SBEM)') }}
+
  {{ m.see_also([
-   ['emagrecimento-e-obesidade/', 'Emagrecimento e obesidade', 'Tratamento individualizado, com orientação alimentar, mudança de estilo de vida e, quando indicado, terapias farmacológicas modernas.'],
-   ['bioimpedancia/', 'Bioimpedância', 'O exame que acompanha a massa muscular e a gordura corporal ao longo do tratamento.'],
-   ['telemedicina/', 'Consulta por telemedicina', 'Consultas por vídeo para pacientes de todo o Brasil.']
+   ['emagrecimento-e-obesidade/', 'Emagrecimento e obesidade', 'Como integramos avaliação hormonal, composição corporal e nutroterapia.'],
+   ['bioimpedancia/', 'Bioimpedância', 'O exame que acompanha massa muscular e gordura corporal ao longo do tratamento.'],
+   ['nutrologia-e-massa-magra/', 'Nutrologia e massa magra', 'Como proteger o músculo e prevenir deficiências nutricionais durante o emagrecimento.']
  ]) }}
 {% endblock %}

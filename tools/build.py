@@ -55,9 +55,11 @@ PAGES = [
         "template": "pages/home.j2",
         "path": "",
         "nav": "Início",
-        "title": "Dr. David Brito Jr: Endocrinologia e Nutrologia, Santos e Praia Grande",
-        "description": "Endocrinologista (RQE 130.471) e Nutrólogo (RQE 33.420) em Santos, Praia Grande e Telemedicina. Bioimpedância, emagrecimento, diabetes e Projeto 90 Dias.",
-        "faq": [F["convenio"], F["levar"], F["duracao"], F["telemedicina"], F["valor"], F["preparo"]],
+        "group": "atendimento",
+        "title": "Dr. David Brito Jr | Endocrinologista e Nutrólogo",
+        "og_title": "Dr. David Brito Jr: Endocrinologista e Nutrólogo em Santos e Praia Grande",
+        "description": "Endocrinologista (RQE 130.471) e Nutrólogo (RQE 33.420) em Santos, Praia Grande e Telemedicina. Bioimpedância, obesidade, diabetes, tireoide e nutroterapia.",
+        "faq": [F["diferenca"], F["convenio"], F["levar"], F["duracao"], F["telemedicina"], F["valor"], F["preparo"]],
     },
     {
         "key": "santos",
@@ -65,6 +67,7 @@ PAGES = [
         "path": "endocrinologista-nutrologo-santos/",
         "nav": "Endocrinologista e Nutrólogo em Santos",
         "crumb": "Santos",
+        "group": "atendimento",
         "title": "Endocrinologista e Nutrólogo em Santos | Dr. David Brito Jr",
         "description": "Consultas de Endocrinologia e Nutrologia no Gonzaga, em Santos, com o Dr. David Brito Jr (CRM-SP 112.166). Bioimpedância no local. Agende pelo WhatsApp.",
         "geo_place": "Santos",
@@ -72,10 +75,12 @@ PAGES = [
         "faq": [
             {"q": "Onde o Dr. David Brito Jr atende em Santos?",
              "a": f"No bairro do Gonzaga, em dois endereços: Instituto Mendonça Costa ({L['mendonca_costa']['street']}) e Clínica Angiocorpore ({L['angiocorpore']['street']}), esta aos sábados."},
-            {"q": "Como agendar uma consulta em Santos?",
-             "a": f"No Instituto Mendonça Costa, o agendamento é feito pelo WhatsApp {WHATS} ou pelo telefone {L['mendonca_costa']['phone_display']}. Na Clínica Angiocorpore, o agendamento é direto com a recepção da clínica, pelo telefone {L['angiocorpore']['phone_display']}.",
-             "link": ["Agendar pelo WhatsApp", "santos"]},
-            F["convenio"], F["levar"], F["duracao"], F["valor"],
+            {"q": "Qual a diferença entre os dois endereços de atendimento em Santos?",
+             "a": f"No Instituto Mendonça Costa, o atendimento inclui bioimpedanciometria no local e o agendamento pode ser feito pelo WhatsApp {WHATS} ou telefone {L['mendonca_costa']['phone_display']}. Na Clínica Angiocorpore, o atendimento ocorre aos sábados, sem bioimpedância no local, com agendamento direto pela recepção pelo telefone {L['angiocorpore']['phone_display']}.",
+             "link": ["Agendar em Santos pelo WhatsApp", "santos"]},
+            {"q": "Pacientes de São Vicente, Guarujá e Cubatão também podem se consultar em Santos?",
+             "a": "Sim. Os dois endereços ficam no bairro do Gonzaga, em Santos, com fácil acesso para toda a Baixada Santista. Para quem prefere evitar deslocamentos, há também o atendimento por telemedicina."},
+            F["diferenca"], F["convenio"], F["levar"], F["duracao"], F["valor"],
         ],
     },
     {
@@ -84,18 +89,21 @@ PAGES = [
         "path": "endocrinologista-nutrologo-praia-grande/",
         "nav": "Endocrinologista e Nutrólogo em Praia Grande",
         "crumb": "Praia Grande",
+        "group": "atendimento",
         "title": "Endocrinologista e Nutrólogo em Praia Grande | Dr. David Brito Jr",
         "description": "Consultas de Endocrinologia e Nutrologia no Boqueirão, em Praia Grande, com o Dr. David Brito Jr (CRM-SP 112.166). Bioimpedância no consultório.",
         "geo_place": "Praia Grande",
         "wa": "praia_grande",
         "faq": [
             {"q": "Onde fica o consultório em Praia Grande?",
-             "a": f"Na {L['praia_grande']['street']}, no bairro Boqueirão, em Praia Grande – SP."},
+             "a": f"Na {L['praia_grande']['street']}, no bairro Boqueirão, em Praia Grande – SP, uma região central e de fácil acesso para toda a cidade e para o Litoral Sul."},
             {"q": "Como agendar uma consulta em Praia Grande?",
              "a": f"Pelo WhatsApp {WHATS} ou pelo telefone {L['praia_grande']['phone_display']}. A disponibilidade é mediante agendamento.",
              "link": ["Agendar pelo WhatsApp", "praia_grande"]},
             {"q": "A bioimpedância é feita no consultório de Praia Grande?",
-             "a": "Sim. O exame é feito no local, durante a consulta."},
+             "a": "Sim. A bioimpedanciometria é feita no próprio consultório do Boqueirão, durante a consulta, sem necessidade de agendar o exame à parte."},
+            {"q": "Moradores de São Vicente, Mongaguá e Itanhaém também podem se consultar em Praia Grande?",
+             "a": "Sim. O consultório no Boqueirão recebe com frequência pacientes de Praia Grande, São Vicente, Mongaguá, Itanhaém e demais cidades da Baixada Santista, além da opção de acompanhamento por telemedicina."},
             F["convenio"], F["levar"], F["duracao"], F["valor"],
         ],
     },
@@ -105,17 +113,22 @@ PAGES = [
         "path": "bioimpedancia/",
         "nav": "Bioimpedância",
         "crumb": "Bioimpedância",
+        "group": "atendimento",
         "title": "Bioimpedância em Santos e Praia Grande | Dr. David Brito Jr",
-        "description": "Bioimpedanciometria feita na consulta: massa muscular, gordura corporal e visceral, água e taxa metabólica basal. Veja o preparo e onde fazer o exame.",
+        "description": "Bioimpedanciometria feita na consulta: massa muscular, gordura corporal e visceral, água e taxa metabólica basal. Veja preparo, indicações e onde fazer.",
         "wa": "bioimpedancia",
         "faq": [
             F["preparo"],
             {"q": "O exame de bioimpedância dói ou demora?",
-             "a": "Não. É um exame rápido e indolor, feito na própria consulta."},
+             "a": "Não. É um exame rápido, não invasivo e indolor, feito em poucos minutos durante a própria consulta."},
+            {"q": "Quem não deve fazer a bioimpedanciometria?",
+             "a": "Pessoas com marca-passo cardíaco ou outros dispositivos eletrônicos implantados não devem realizar o exame, pois ele utiliza uma corrente elétrica de baixíssima intensidade. Gestantes também exigem avaliação específica. Informe sempre qualquer dispositivo ou condição clínica ao agendar."},
+            {"q": "Com que frequência vale repetir a bioimpedância?",
+             "a": "Em geral, o intervalo de 60 a 90 dias permite observar mudanças reais de massa muscular e gordura corporal, evitando confundir resultados com oscilações normais de água de um dia para o outro."},
             {"q": "Onde é feita a bioimpedância?",
              "a": "No Consultório Praia Grande, no Boqueirão, e no Instituto Mendonça Costa, no Gonzaga, em Santos. Nos dois endereços o exame é feito no local."},
             {"q": "Dá para fazer bioimpedância na consulta por telemedicina?",
-             "a": "Não há bioimpedância durante a consulta remota. Na telemedicina, a avaliação é adaptada à distância, e outras informações clínicas orientam o acompanhamento."},
+             "a": "Não há bioimpedância durante a consulta remota. Na telemedicina, a avaliação é adaptada à distância, utilizando peso, circunferência abdominal, exames laboratoriais e rotina clínica para orientar o acompanhamento."},
         ],
     },
     {
@@ -124,16 +137,19 @@ PAGES = [
         "path": "telemedicina/",
         "nav": "Telemedicina",
         "crumb": "Telemedicina",
+        "group": "atendimento",
         "title": "Endocrinologista e Nutrólogo Online | Dr. David Brito Jr",
         "description": "Consulta por vídeo com endocrinologista e nutrólogo para todo o Brasil. Envio prévio de exames e receita digital quando indicada. Agende pelo WhatsApp.",
         "geo_place": "Brasil",
         "wa": "telemedicina",
         "faq": [
             F["telemedicina"],
+            {"q": "Posso fazer a primeira consulta por telemedicina ou preciso ir presencialmente antes?",
+             "a": "Você pode realizar a primeira consulta on-line sem necessidade de atendimento presencial prévio, conforme regulamentação do Conselho Federal de Medicina. Quando o exame físico presencial for indispensável para alguma investigação específica, essa orientação é feita na própria consulta."},
             {"q": "A receita da consulta on-line vale na minha cidade?",
-             "a": "Quando indicada, a receita digital é válida em todo o Brasil."},
+             "a": "Sim. Quando indicada, a receita digital é emitida com assinatura eletrônica válida em farmácias de todo o Brasil, assim como os pedidos de exames laboratoriais e de imagem."},
             {"q": "O que devo ter em mãos na consulta on-line?",
-             "a": "Exames recentes que você tiver, a lista de medicamentos e suplementos em uso e, se possível, o questionário já preenchido."},
+             "a": "Exames recentes enviados com antecedência, a lista de medicamentos e suplementos em uso, o questionário preenchido e, se tiver em casa, seu peso recente e medida de cintura."},
             F["duracao"], F["valor"],
         ],
     },
@@ -143,16 +159,87 @@ PAGES = [
         "path": "emagrecimento-e-obesidade/",
         "nav": "Emagrecimento e obesidade",
         "crumb": "Emagrecimento e obesidade",
+        "group": "especialidades",
         "title": "Tratamento da Obesidade e Emagrecimento | Dr. David Brito Jr",
-        "description": "Tratamento individualizado para emagrecimento e obesidade em Santos, Praia Grande e telemedicina: composição corporal, nutroterapia e Projeto 90 Dias.",
+        "description": "Tratamento médico da obesidade e emagrecimento em Santos, Praia Grande e telemedicina: bioimpedância, proteção muscular, nutroterapia e Projeto 90 Dias.",
         "wa": "emagrecimento",
         "faq": [
-            {"q": "Preciso chegar ao \"peso ideal\" para ter benefícios?",
-             "a": "Não. Em pessoas com excesso de peso, perder de 5% a 10% do peso costuma já melhorar glicemia, pressão arterial e colesterol."},
+            {"q": "Preciso chegar ao \"peso ideal\" para ter benefícios na saúde?",
+             "a": "Não. Em pessoas com excesso de peso, perder de 5% a 10% do peso corporal costuma já melhorar glicemia, pressão arterial, colesterol, triglicerídeos e gordura no fígado."},
+            {"q": "Como evitar a perda de massa muscular durante o emagrecimento?",
+             "a": "Combinando aporte proteico adequado distribuído nas refeições, déficit calórico bem calculado, treino de força regular e acompanhamento periódico por bioimpedância para ajustar a nutroterapia conforme a resposta do corpo."},
             {"q": "O tratamento sempre inclui medicamento?",
-             "a": "Não. O tratamento é individualizado, com orientação alimentar e mudança de estilo de vida. As terapias farmacológicas entram quando indicadas, após avaliação médica."},
+             "a": "Não. A base do cuidado é a nutroterapia individualizada e a mudança de estilo de vida. As terapias farmacológicas entram quando há indicação clínica, sempre após avaliação médica detalhada."},
             {"q": "Por que o acompanhamento é organizado em ciclos de 90 dias?",
-             "a": "É o intervalo médio em que costumamos conseguir comparar, com dados, a evolução de exames, composição corporal e sintomas: no controle do diabetes, nas deficiências nutricionais e no peso."},
+             "a": "É o intervalo médio em que conseguimos comparar, com dados objetivos, a evolução de exames laboratoriais, composição corporal e sintomas, ajustando a estratégia para a etapa seguinte."},
+            F["convenio"], F["valor"],
+        ],
+    },
+    {
+        "key": "diabetes",
+        "template": "pages/diabetes.j2",
+        "path": "diabetes-e-pre-diabetes/",
+        "nav": "Diabetes e pré-diabetes",
+        "crumb": "Diabetes e pré-diabetes",
+        "group": "especialidades",
+        "title": "Diabetes e Pré-diabetes em Santos e PG | Dr. David Brito Jr",
+        "og_title": "Diabetes, Pré-diabetes e Resistência à Insulina | Dr. David Brito Jr",
+        "description": "Acompanhamento médico de diabetes tipo 2, pré-diabetes e resistência à insulina em Santos, Praia Grande e telemedicina. Metas, HbA1c e nutroterapia.",
+        "wa": "diabetes",
+        "faq": [
+            {"q": "Qual a diferença entre pré-diabetes e diabetes tipo 2?",
+             "a": "No pré-diabetes, a glicose no sangue e a hemoglobina glicada já estão acima do ideal, sinalizando resistência à insulina, mas ainda abaixo do critério de diabetes. É uma janela importante em que mudanças no estilo de vida, na composição corporal e, quando indicado, tratamento médico podem prevenir ou retardar a progressão para o diabetes tipo 2."},
+            {"q": "Por que a massa muscular ajuda a controlar a glicemia?",
+             "a": "Os músculos esqueléticos são o principal destino da glicose circulante após as refeições. Manter ou ganhar massa magra melhora a sensibilidade à insulina e facilita o controle da glicemia ao longo do dia."},
+            {"q": "O que mostra o exame de hemoglobina glicada (HbA1c)?",
+             "a": "A hemoglobina glicada reflete a média estimada da glicose no sangue nos últimos 2 a 3 meses. Por isso, reavaliar exames e composição corporal em ciclos de 90 dias permite medir com clareza se a estratégia está funcionando."},
+            {"q": "Quem tem diabetes pode fazer nutroterapia individualizada?",
+             "a": "Sim. A nutroterapia ajusta porções, distribuição de carboidratos, fibras e proteínas à rotina real do paciente e às medicações em uso, evitando restrições radicais difíceis de manter."},
+            F["convenio"], F["valor"],
+        ],
+    },
+    {
+        "key": "tireoide",
+        "template": "pages/tireoide.j2",
+        "path": "tireoide-e-hormonios/",
+        "nav": "Tireoide e distúrbios hormonais",
+        "crumb": "Tireoide e hormônios",
+        "group": "especialidades",
+        "title": "Tireoide e Distúrbios Hormonais | Dr. David Brito Jr",
+        "og_title": "Tireoide, Menopausa e Distúrbios Hormonais | Dr. David Brito Jr",
+        "description": "Endocrinologista em Santos, Praia Grande e telemedicina para hipotireoidismo, hipertireoidismo, nódulos, climatério, menopausa, SOP e saúde hormonal.",
+        "wa": "tireoide",
+        "faq": [
+            {"q": "Quais sintomas costumam levar à investigação da tireoide?",
+             "a": "Cansaço persistente, sonolência, intolerância ao frio ou ao calor, palpitações, alterações no intestino, queda de cabelo, irregularidade menstrual e variações inesperadas de peso podem motivar a avaliação clínica e laboratorial (como TSH e T4 livre). Como esses sinais têm várias causas possíveis, o diagnóstico depende sempre de consulta e exames."},
+            {"q": "Todo nódulo na tireoide precisa de cirurgia?",
+             "a": "Não. A grande maioria dos nódulos tireoidianos é benigna e exige apenas acompanhamento clínico e ultrassonográfico periódico. A necessidade de punção ou outro procedimento depende das características do nódulo no ultrassom e da avaliação do endocrinologista."},
+            {"q": "Quando a reposição hormonal na menopausa ou da testosterona é indicada?",
+             "a": "Somente após confirmação clínica e laboratorial do diagnóstico e avaliação cuidadosa de riscos, benefícios e contraindicações individuais. Na prática médica baseada em evidências, hormônios não são indicados para fins puramente estéticos ou sem deficiência comprovada."},
+            {"q": "O endocrinologista acompanha síndrome dos ovários policísticos (SOP) e osteoporose?",
+             "a": "Sim. Tanto a SOP — frequentemente ligada à resistência à insulina e a alterações hormonais — quanto a osteopenia e a osteoporose fazem parte do acompanhamento endocrinológico, integrando exames, tratamento clínico e nutroterapia."},
+            F["diferenca"], F["convenio"],
+        ],
+    },
+    {
+        "key": "nutrologia",
+        "template": "pages/nutrologia.j2",
+        "path": "nutrologia-e-massa-magra/",
+        "nav": "Nutrologia e massa magra",
+        "crumb": "Nutrologia e massa magra",
+        "group": "especialidades",
+        "title": "Nutrólogo em Santos e Praia Grande | Dr. David Brito Jr",
+        "og_title": "Nutrologia Médica, Massa Magra e Metabolismo | Dr. David Brito Jr",
+        "description": "Médico nutrólogo (RQE 33.420) em Santos, Praia Grande e telemedicina: ganho de massa magra, sarcopenia, vitaminas, colesterol, triglicerídeos e fígado.",
+        "wa": "nutrologia",
+        "faq": [
+            {"q": "O que trata um médico nutrólogo?",
+             "a": "O médico nutrólogo (RQE 33.420) diagnostica e trata alterações ligadas à alimentação e ao metabolismo: obesidade, perda de massa muscular (sarcopenia), dificuldades para ganho de massa magra, deficiências de vitaminas e minerais, dislipidemias (colesterol e triglicerídeos), esteatose hepática e suporte nutricional em doenças crônicas."},
+            F["diferenca"],
+            {"q": "Todo paciente precisa tomar suplementos ou vitaminas?",
+             "a": "Não. Suplementos são ferramentas úteis quando há deficiência confirmada em exames, dificuldade de atingir metas proteicas pela alimentação ou necessidade clínica específica. A base continua sendo a comida de verdade adaptada à sua rotina."},
+            {"q": "O que é sarcopenia e por que ela merece atenção?",
+             "a": "Sarcopenia é a perda progressiva de massa e força muscular, mais comum com o avançar da idade, no sedentarismo ou após emagrecimentos mal conduzidos. Ela afeta autonomia, metabolismo da glicose e saúde óssea — e pode ser prevenida e tratada com treino de força, proteína adequada e acompanhamento por bioimpedância."},
             F["convenio"], F["valor"],
         ],
     },
@@ -162,9 +249,20 @@ PAGES = [
         "path": "medicamentos-antiobesidade/",
         "nav": "Guia: medicamentos antiobesidade",
         "crumb": "Medicamentos antiobesidade",
+        "group": "especialidades",
         "title": "Medicamentos antiobesidade: guia educativo | Dr. David Brito Jr",
-        "description": "Como os medicamentos antiobesidade agem no corpo, para quem são indicados e como preservar a massa muscular. Guia educativo de um endocrinologista.",
-        "faq": [],
+        "description": "Como os medicamentos antiobesidade agem no corpo, classes estudadas, indicações, contraindicações e proteção da massa muscular. Guia de endocrinologista.",
+        "wa": "emagrecimento",
+        "faq": [
+            {"q": "Como agem as classes mais modernas de medicamentos antiobesidade?",
+             "a": "Classes como os agonistas do receptor de GLP-1 e os duplos agonistas de GIP e GLP-1 atuam em receptores ligados à sinalização de saciedade entre intestino e cérebro, ajudando a reduzir a fome e o chamado ruído alimentar, além de retardar o esvaziamento gástrico e auxiliar no controle glicêmico conforme a classe."},
+            {"q": "Quem pode e quem não deve usar medicamentos antiobesidade?",
+             "a": "Eles podem integrar o tratamento da obesidade ou do sobrepeso com comorbidades após avaliação médica. Gestantes e lactantes não devem utilizá-los; histórico pessoal ou familiar de carcinoma medular de tireoide ou NEM-2 é contraindicação para certas classes, e o uso puramente estético não é indicação."},
+            {"q": "Por que acompanhar a massa muscular durante o uso desses medicamentos?",
+             "a": "Em qualquer processo de perda de peso expressiva, parte do peso perdido pode vir de massa magra se não houver cuidado. Garantir aporte proteico adequado, praticar treino de força e acompanhar a composição corporal por bioimpedância ajuda a priorizar a redução de gordura preservando o músculo."},
+            {"q": "É necessário acompanhamento médico durante todo o tratamento?",
+             "a": "Sim. O acompanhamento médico permite escolher a classe adequada, ajustar doses gradualmente, manejar eventuais efeitos gastrointestinais, monitorar exames e planejar a manutenção de longo prazo, já que a obesidade é uma doença crônica."},
+        ],
     },
     {
         "key": "privacidade",
@@ -189,6 +287,19 @@ LOCATION_PAGE = {
     "praia_grande": "endocrinologista-nutrologo-praia-grande/",
     "mendonca_costa": "endocrinologista-nutrologo-santos/",
     "angiocorpore": "endocrinologista-nutrologo-santos/",
+}
+LOCATION_AREAS = {
+    "praia_grande": ["Praia Grande", "São Vicente", "Mongaguá", "Itanhaém"],
+    "mendonca_costa": ["Santos", "São Vicente", "Guarujá", "Cubatão"],
+    "angiocorpore": ["Santos", "São Vicente", "Guarujá", "Cubatão"],
+}
+MEDICAL_PAGE_ABOUT = {
+    "guia": {"@type": "MedicalCondition", "name": "Obesidade"},
+    "emagrecimento": {"@type": "MedicalCondition", "name": "Obesidade"},
+    "bioimpedancia": {"@type": "MedicalTest", "name": "Bioimpedanciometria"},
+    "diabetes": {"@type": "MedicalCondition", "name": "Diabetes mellitus tipo 2 e pré-diabetes"},
+    "tireoide": {"@type": "MedicalCondition", "name": "Distúrbios da tireoide e doenças endócrinas"},
+    "nutrologia": {"@type": "MedicalSpecialty", "name": "Nutrologia"},
 }
 
 
@@ -218,7 +329,11 @@ def node_person() -> dict:
         "knowsLanguage": "pt-BR",
         "knowsAbout": [
             "Endocrinologia e Metabologia", "Nutrologia", "Obesidade", "Emagrecimento",
-            "Diabetes mellitus", "Pré-diabetes", "Colesterol e triglicerídeos",
+            "Diabetes mellitus", "Pré-diabetes", "Resistência à insulina",
+            "Tireoide", "Hipotireoidismo", "Hipertireoidismo",
+            "Climatério e menopausa", "Síndrome dos ovários policísticos",
+            "Osteoporose", "Colesterol e triglicerídeos", "Esteatose hepática metabólica",
+            "Sarcopenia", "Deficiências nutricionais",
             "Bioimpedanciometria", "Composição corporal", "Nutroterapia",
         ],
         "identifier": {"@type": "PropertyValue", "propertyID": "CRM-SP", "value": D["crm_number"]},
@@ -247,8 +362,8 @@ def node_website() -> dict:
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         "url": f"{ORIGIN}/",
-        "name": SITE["site_name"],
-        "alternateName": ["Dr. David Brito Jr", "Hormônios e Nutrientes"],
+        "name": "Dr. David Brito Jr",
+        "alternateName": [SITE["site_name"], "Hormônios e Nutrientes"],
         "inLanguage": "pt-BR",
         "publisher": {"@id": DOCTOR_ID},
     }
@@ -256,6 +371,12 @@ def node_website() -> dict:
 
 def node_location(key: str) -> dict:
     loc = L[key]
+    services = [
+        {"@type": "MedicalTherapy", "name": "Consulta em Endocrinologia e Metabologia"},
+        {"@type": "MedicalTherapy", "name": "Consulta em Nutrologia e Nutroterapia individualizada"},
+    ]
+    if loc["bio"]:
+        services.append({"@type": "MedicalTest", "name": "Bioimpedanciometria (avaliação da composição corporal)"})
     node = {
         "@type": "Physician",
         "@id": location_id(key),
@@ -274,8 +395,9 @@ def node_location(key: str) -> dict:
         },
         "hasMap": MAPS[key],
         "medicalSpecialty": SPECIALTIES,
-        "areaServed": [{"@type": "City", "name": loc["city"]}],
+        "areaServed": [{"@type": "City", "name": city} for city in LOCATION_AREAS[key]],
         "employee": {"@id": DOCTOR_ID},
+        "availableService": services,
     }
     if loc["whatsapp_message"]:
         node["contactPoint"] = {
@@ -285,9 +407,31 @@ def node_location(key: str) -> dict:
             "url": WA[loc["whatsapp_message"]],
             "availableLanguage": "pt-BR",
         }
-    if loc["bio"]:
-        node["availableService"] = {"@type": "MedicalTest", "name": "Bioimpedanciometria (avaliação da composição corporal)"}
+    else:
+        node["contactPoint"] = {
+            "@type": "ContactPoint",
+            "contactType": "Agendamento direto pela recepção da clínica",
+            "telephone": phone_intl(loc["phone_tel"]),
+            "availableLanguage": "pt-BR",
+        }
     return node
+
+
+def node_telemedicine_service() -> dict:
+    return {
+        "@type": "Service",
+        "@id": f"{ORIGIN}/telemedicina/#servico-telemedicina",
+        "name": "Teleconsulta de Endocrinologia e Nutrologia",
+        "serviceType": "Telemedicina médica em Endocrinologia e Metabologia e Nutrologia",
+        "provider": {"@id": DOCTOR_ID},
+        "areaServed": {"@type": "Country", "name": "Brasil"},
+        "availableChannel": {
+            "@type": "ServiceChannel",
+            "serviceUrl": f"{ORIGIN}/telemedicina/",
+            "servicePhone": phone_intl(SITE["whatsapp"]["tel"]),
+            "availableLanguage": "pt-BR",
+        },
+    }
 
 
 def node_breadcrumb(page: dict) -> dict:
@@ -314,15 +458,13 @@ def node_webpage(page: dict) -> dict:
         "primaryImageOfPage": {"@type": "ImageObject", "url": PHOTO},
         "dateModified": page["lastmod"],
     }
-    if page["key"] in ("guia", "emagrecimento", "bioimpedancia"):
+    if page["key"] in MEDICAL_PAGE_ABOUT:
         types = ["MedicalWebPage"]
         node["author"] = {"@id": DOCTOR_ID}
         node["reviewedBy"] = {"@id": DOCTOR_ID}
+        node["lastReviewed"] = page["lastmod"]
         node["audience"] = {"@type": "Patient"}
-        if page["key"] in ("guia", "emagrecimento"):
-            node["about"] = {"@type": "MedicalCondition", "name": "Obesidade"}
-        else:
-            node["about"] = {"@type": "MedicalTest", "name": "Bioimpedanciometria"}
+        node["about"] = MEDICAL_PAGE_ABOUT[page["key"]]
     if page.get("crumb"):
         node["breadcrumb"] = {"@id": f"{page['url']}#breadcrumb"}
     if page["faq"]:
@@ -347,6 +489,8 @@ def jsonld(page: dict) -> str:
         graph.append(node_location("praia_grande"))
     elif page["key"] == "bioimpedancia":
         graph += [node_location("praia_grande"), node_location("mendonca_costa")]
+    elif page["key"] == "telemedicina":
+        graph.append(node_telemedicine_service())
     data = {"@context": "https://schema.org", "@graph": graph}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return text.replace("</", "<\\/")
@@ -383,6 +527,10 @@ def main() -> None:
         lstrip_blocks=True,
     )
     footer_pages = [p for p in PAGES if p.get("footer", True)]
+    footer_groups = {
+        "atendimento": [p for p in footer_pages if p.get("group") == "atendimento"],
+        "especialidades": [p for p in footer_pages if p.get("group") == "especialidades"],
+    }
 
     # data da última alteração real de cada página (para o sitemap)
     lastmod_file = SRC / "lastmod.json"
@@ -393,7 +541,8 @@ def main() -> None:
         root = "../" * depth
         ctx = dict(site=SITE, img=IMG, wa=WA, maps=MAPS, page=page, root=root, home=root,
                    css_version=css_version, js_version=js_version, footer_pages=footer_pages,
-                   jsonld=jsonld(page), inline_css=css_text.replace("../fonts/", f"{root}assets/fonts/"))
+                   footer_groups=footer_groups, jsonld=jsonld(page),
+                   inline_css=css_text.replace("../fonts/", f"{root}assets/fonts/"))
         return env.get_template(page["template"]).render(**ctx)
 
     for page in PAGES:
@@ -428,8 +577,8 @@ def main() -> None:
     # CSS embutido: a página de erro funciona em qualquer endereço, mesmo fora do domínio oficial
     inline_css = css_text.replace("../fonts/", f"{ORIGIN}/assets/fonts/")
     ctx = dict(site=SITE, img=IMG, wa=WA, maps=MAPS, page=not_found, root=f"{ORIGIN}/", home=f"{ORIGIN}/",
-               css_version=css_version, js_version=js_version, footer_pages=footer_pages, jsonld="{}",
-               inline_css=inline_css)
+               css_version=css_version, js_version=js_version, footer_pages=footer_pages,
+               footer_groups=footer_groups, jsonld="{}", inline_css=inline_css)
     (ROOT / "404.html").write_text(env.get_template("pages/404.j2").render(**ctx), encoding="utf-8")
 
     # sitemap, robots e manifesto

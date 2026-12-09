@@ -25,7 +25,10 @@
       "santos": "Olá! Vim pelo site e gostaria de agendar no Instituto Mendonça Costa (Santos).",
       "telemedicina": "Olá! Vim pelo site e gostaria de agendar uma consulta por Telemedicina.",
       "bioimpedancia": "Olá! Vim pelo site e gostaria de agendar uma consulta com bioimpedância.",
-      "emagrecimento": "Olá! Vim pelo site e gostaria de agendar uma avaliação para emagrecimento."
+      "emagrecimento": "Olá! Vim pelo site e gostaria de agendar uma avaliação para emagrecimento.",
+      "diabetes": "Olá! Vim pelo site e gostaria de agendar uma avaliação para diabetes ou pré-diabetes.",
+      "tireoide": "Olá! Vim pelo site e gostaria de agendar uma avaliação de tireoide ou saúde hormonal.",
+      "nutrologia": "Olá! Vim pelo site e gostaria de agendar uma consulta de nutrologia e composição corporal."
     }
   },
   "locations": {
@@ -88,27 +91,31 @@
     },
     {
       "slug": "ganho-de-massa-magra",
-      "title": "Ganho de massa magra",
-      "body": "A bioimpedância mostra quanto músculo você tem e onde está. A partir daí, ajustamos proteínas, energia e estratégia ao seu objetivo.",
-      "alt": "Imagem ilustrativa de treino de força"
+      "title": "Nutrologia e massa magra",
+      "body": "A bioimpedância mostra quanto músculo você tem e onde está. Ajustamos proteínas, energia e deficiências nutricionais ao seu objetivo.",
+      "alt": "Imagem ilustrativa de treino de força",
+      "page": "nutrologia-e-massa-magra/"
     },
     {
       "slug": "disposicao-e-energia",
-      "title": "Disposição e energia",
-      "body": "Cansaço constante tem causa. Investigamos deficiências de vitaminas e minerais, alterações hormonais e hábitos que roubam sua energia.",
-      "alt": "Imagem ilustrativa de descanso e bem-estar"
+      "title": "Tireoide, hormônios e energia",
+      "body": "Cansaço constante e alterações metabólicas têm causa. Investigamos tireoide, saúde hormonal feminina e masculina, vitaminas e minerais.",
+      "alt": "Imagem ilustrativa de disposição e bem-estar",
+      "page": "tireoide-e-hormonios/"
     },
     {
       "slug": "diabetes-e-pre-diabetes",
       "title": "Diabetes e pré-diabetes",
-      "body": "Acompanhamento do controle glicêmico com metas claras, alimentação que cabe no seu dia e reavaliações periódicas.",
-      "alt": "Imagem ilustrativa relacionada ao acompanhamento do diabetes"
+      "body": "Acompanhamento do controle glicêmico e da resistência à insulina com metas claras, nutroterapia adaptada à rotina e reavaliações periódicas.",
+      "alt": "Imagem ilustrativa relacionada ao acompanhamento do diabetes",
+      "page": "diabetes-e-pre-diabetes/"
     },
     {
       "slug": "colesterol-e-triglicerideos",
-      "title": "Colesterol e triglicerídeos",
-      "body": "Cuidado do perfil lipídico integrado à alimentação, ao peso e ao metabolismo, com tratamento medicamentoso quando necessário.",
-      "alt": "Imagem ilustrativa de ingredientes para uma refeição"
+      "title": "Colesterol, triglicerídeos e fígado",
+      "body": "Cuidado do perfil lipídico e da esteatose hepática integrado à alimentação, ao peso e ao metabolismo, com medicamento quando necessário.",
+      "alt": "Imagem ilustrativa de ingredientes para uma refeição",
+      "page": "nutrologia-e-massa-magra/#colesterol-e-figado"
     },
     {
       "slug": "ansiedade-humor-e-alimentacao",
@@ -199,6 +206,10 @@
     "preparo": {
       "q": "A bioimpedanciometria precisa de algum preparo antes da consulta?",
       "a": "Para uma medida mais consistente, evite treino intenso nas 12 horas anteriores e álcool nas 24 horas anteriores. Mantenha a hidratação habitual e procure ficar de 2 a 3 horas sem refeição pesada antes do exame. Se houver alguma condição específica, confirme as orientações ao agendar."
+    },
+    "diferenca": {
+      "q": "Qual a diferença entre endocrinologista e nutrólogo?",
+      "a": "O endocrinologista (RQE 130.471) diagnostica e trata alterações hormonais e metabólicas, como diabetes, distúrbios da tireoide, obesidade, colesterol e questões hormonais da mulher e do homem. O nutrólogo (RQE 33.420) é o médico especialista em nutrição clínica: avalia composição corporal, massa muscular, deficiências de vitaminas e minerais e elabora a nutroterapia individualizada. Reunir as duas especialidades na mesma consulta permite olhar hormônios, exames e alimentação de forma integrada."
     }
   }
 }

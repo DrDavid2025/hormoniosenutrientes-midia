@@ -18,6 +18,9 @@ do Canva marcado como `noindex`.
 | `/bioimpedancia/` | Bioimpedanciometria: o que mostra, preparo e onde fazer |
 | `/telemedicina/` | Consulta on-line |
 | `/emagrecimento-e-obesidade/` | Emagrecimento e tratamento da obesidade |
+| `/diabetes-e-pre-diabetes/` | Diabetes, pré-diabetes e resistência à insulina |
+| `/tireoide-e-hormonios/` | Tireoide, metabolismo e distúrbios hormonais |
+| `/nutrologia-e-massa-magra/` | Nutrologia médica, ganho de massa magra e metabolismo |
 | `/medicamentos-antiobesidade/` | Guia educativo |
 | `/politica-de-privacidade/` | Política de Privacidade (LGPD) |
 

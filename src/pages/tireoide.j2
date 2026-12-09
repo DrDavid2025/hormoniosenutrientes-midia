@@ -1,0 +1,90 @@
+{% extends 'layout.j2' %}
+{% block preload %}
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{ m.srcset('disposicao-e-energia', 'avif') }}" imagesizes="(min-width:1024px) 520px, 92vw" fetchpriority="high">
+{%- endblock %}
+{% block content %}
+ <section class="section-pad overflow-hidden">
+  <div class="shell">
+   {{ m.breadcrumb('Tireoide e hormônios') }}
+   <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
+    <div>
+     <p class="eyebrow mb-5">Endocrinologia e Metabologia · {{ site.doctor.rqe_endo }}</p>
+     <h1 class="mb-7 text-[#2C3A66]">Tireoide, metabolismo e distúrbios hormonais</h1>
+     <p class="mb-8 max-w-[39rem]">Hormônios regulam energia, sono, temperatura, composição corporal, saúde óssea e ciclo reprodutivo. Na consulta de Endocrinologia, investigamos sintomas com critério clínico e exames adequados — sem diagnósticos apressados nem modismos.</p>
+     <div class="hero-actions flex flex-wrap gap-3">
+      {{ m.wa_button('tireoide', 'Agendar avaliação', icon=true) }}<a class="button button-outline" href="#areas-hormonais">Condições acompanhadas</a>
+     </div>
+    </div>
+    <div class="relative">
+     <div class="aspect-[3/2] overflow-hidden rounded-[2rem] bg-[#E6DED3]">
+      {{ m.picture('disposicao-e-energia', 'Imagem ilustrativa de disposição, bem-estar e saúde hormonal', '(min-width:1024px) 520px, 92vw', eager=true) }}
+     </div>
+     <span class="tag absolute -bottom-4 right-2 bg-white px-5 py-3 text-[#2C3A66] shadow-lg sm:right-6">Santos · Praia Grande · Telemedicina</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="areas-hormonais" class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-4 text-[#2C3A66]">Principais áreas de avaliação em Endocrinologia</h2>
+   <p class="mb-10 max-w-3xl">Cada sintoma — como cansaço persistente, ganho de peso, queda de cabelo ou alteração do sono — pode ter múltiplas causas. Nosso papel é investigar com método para tratar o que realmente precisa de intervenção.</p>
+   <div class="grid gap-5 md:grid-cols-2">
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Glândula tireoide</p>
+     <h3 class="mb-4 text-[#2C3A66]">Hipotireoidismo, hipertireoidismo e nódulos</h3>
+     <p class="mb-3">Avaliação completa da função tireoidiana (TSH, T4 livre, anticorpos quando indicados) e acompanhamento de tireoidite de Hashimoto, hipotireoidismo, hipertireoidismo e nódulos na tireoide.</p>
+     <p>Ajustamos o acompanhamento conforme a fase da vida e verificamos se queixas como fadiga ou dificuldade de emagrecimento vêm da tireoide ou de outros fatores metabólicos e nutricionais.</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Saúde hormonal feminina</p>
+     <h3 class="mb-4 text-[#2C3A66]">Climatério, menopausa e SOP</h3>
+     <p class="mb-3">Na transição para a menopausa, mudanças hormonais podem influenciar sono, ondas de calor, redistribuição da gordura abdominal, massa muscular e densidade óssea. Avaliamos individualmente riscos, benefícios e indicações de cada abordagem.</p>
+     <p>Também acompanhamos a síndrome dos ovários policísticos (SOP), integrando regulação hormonal, resistência à insulina e nutroterapia.</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Saúde hormonal masculina</p>
+     <h3 class="mb-4 text-[#2C3A66]">Avaliação criteriosa de testosterona</h3>
+     <p class="mb-3">Sintomas como cansaço, queda de disposição ou redução da libido não significam automaticamente deficiência hormonal — sono ruim, estresse, excesso de peso e carências nutricionais produzem queixas parecidas.</p>
+     <p>Investigamos o hipogonadismo com exames confirmatórios no horário adequado e critérios de segurança cardiovascular e hematológica, sem prescrição para fins puramente estéticos.</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Saúde óssea e energia</p>
+     <h3 class="mb-4 text-[#2C3A66]">Osteopenia, osteoporose e fadiga</h3>
+     <p class="mb-3">Avaliação do metabolismo ósseo e do cálcio (vitamina D, paratormônio, densitometria óssea) para prevenção de fraturas e preservação da autonomia ao longo dos anos.</p>
+     <p>Em casos de cansaço persistente, somamos o olhar da <a class="text-link" href="{{ root }}nutrologia-e-massa-magra/">Nutrologia</a> para investigar ferro, ferritina, vitamina B12, qualidade do sono e ingestão proteica.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+   <div>
+    <p class="eyebrow mb-4">Conduta baseada em evidências</p>
+    <h2 class="mb-6 text-[#2C3A66]">Equilíbrio hormonal começa pelo diagnóstico correto</h2>
+    <p class="mb-4">Tratar exames isolados sem ouvir a história clínica — ou repor hormônios sem indicação comprovada — pode trazer riscos desnecessários e frustração.</p>
+    <p>Por isso, cada consulta combina escuta detalhada, revisão criteriosa de exames laboratoriais e de imagem, avaliação da composição corporal e orientação nutricional terapêutica adaptada ao seu momento de vida.</p>
+   </div>
+   <div class="rounded-[1.5rem] border border-[#E7E1D7] bg-white p-6 sm:p-9">
+    <h3 class="mb-5 text-[#2C3A66]">Quando procurar um endocrinologista</h3>
+    <ul class="space-y-4">
+     <li class="border-t border-[#E7E1D7] pt-4">Alterações em exames de TSH, T4 livre ou achado de nódulo em ultrassom de tireoide.</li>
+     <li class="border-t border-[#E7E1D7] pt-4">Cansaço persistente, alterações de peso sem causa clara ou sintomas do climatério e da menopausa.</li>
+     <li class="border-t border-[#E7E1D7] pt-4">Irregularidade menstrual, suspeita de síndrome dos ovários policísticos ou alterações hormonais masculinas.</li>
+     <li class="border-y border-[#E7E1D7] py-4">Histórico de osteopenia, osteoporose, alterações de glicemia, colesterol ou triglicerídeos.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre tireoide e hormônios', cls='section-pad bg-white') }}
+
+ {{ m.medical_note('Diretrizes da Sociedade Brasileira de Endocrinologia e Metabologia (SBEM) e Endocrine Society') }}
+
+ {{ m.see_also([
+   ['diabetes-e-pre-diabetes/', 'Diabetes e pré-diabetes', 'Acompanhamento de glicemia, resistência à insulina e hemoglobina glicada.'],
+   ['nutrologia-e-massa-magra/', 'Nutrologia e massa magra', 'Investigação de deficiências nutricionais, ganho de massa muscular e sarcopenia.'],
+   ['endocrinologista-nutrologo-santos/', 'Atendimento em Santos', 'Consultas presenciais no Gonzaga, além de Praia Grande e telemedicina.']
+ ]) }}
+{% endblock %}

@@ -16,7 +16,7 @@
 <meta name="geo.placename" content="{{ page.geo_place or 'Santos e Praia Grande' }}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ site.site_name }}">
+<meta property="og:site_name" content="Dr. David Brito Jr">
 <meta property="og:title" content="{{ page.og_title or page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ page.url }}">
@@ -77,10 +77,23 @@
  <div class="shell">
   <p class="mb-4 font-serif text-[#2C3A66]">{{ site.brand }}</p>
   <p class="mb-5">Responsável técnico: {{ site.doctor.name }} · {{ site.doctor.crm }} · {{ site.doctor.rqe_endo }} (Endocrinologia e Metabologia) · {{ site.doctor.rqe_nutro }} (Nutrologia)</p>
-  <nav aria-label="Páginas do site" class="mb-6 flex flex-wrap gap-x-6 gap-y-3">
-   {%- for p in footer_pages %}
-   <a class="text-[#2C3A66] underline" href="{{ root }}{{ p.path }}"{% if p.path == page.path %} aria-current="page"{% endif %}>{{ p.nav }}</a>
-   {%- endfor %}
+  <nav aria-label="Páginas do site" class="mb-6 grid gap-6 border-t border-[#E7E1D7] pt-6 sm:grid-cols-2">
+   <div>
+    <p class="eyebrow mb-3 text-xs">Atendimento</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2.5">
+     {%- for p in footer_groups.atendimento %}
+     <li><a class="text-[#2C3A66] underline" href="{{ root }}{{ p.path }}"{% if p.path == page.path %} aria-current="page"{% endif %}>{{ p.nav }}</a></li>
+     {%- endfor %}
+    </ul>
+   </div>
+   <div>
+    <p class="eyebrow mb-3 text-xs">Especialidades e guias</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2.5">
+     {%- for p in footer_groups.especialidades %}
+     <li><a class="text-[#2C3A66] underline" href="{{ root }}{{ p.path }}"{% if p.path == page.path %} aria-current="page"{% endif %}>{{ p.nav }}</a></li>
+     {%- endfor %}
+    </ul>
+   </div>
   </nav>
   <div class="mb-6 flex flex-wrap gap-6">
    <a class="text-[#2C3A66] underline" href="{{ site.doctor.instagram_url }}" target="_blank" rel="noopener noreferrer me">Instagram {{ site.doctor.instagram_handle }}</a><a class="text-[#2C3A66] underline" href="{{ root }}politica-de-privacidade/">Política de Privacidade (LGPD)</a>

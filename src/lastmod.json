@@ -1,34 +1,46 @@
 {
  "/": {
-  "hash": "30f9160785c52df9",
-  "date": "2026-11-28"
+  "hash": "8874e300d80ad1be",
+  "date": "2026-12-08"
  },
  "endocrinologista-nutrologo-santos/": {
-  "hash": "dbe34b8fc5cc48fe",
-  "date": "2026-11-28"
+  "hash": "f9500cdeefe48d04",
+  "date": "2026-12-08"
  },
  "endocrinologista-nutrologo-praia-grande/": {
-  "hash": "d54b49afc8313a73",
-  "date": "2026-11-28"
+  "hash": "ddc9e5a3a40135a9",
+  "date": "2026-12-08"
  },
  "bioimpedancia/": {
-  "hash": "a56d700cc6748d24",
-  "date": "2026-11-28"
+  "hash": "8c0a00d2b2d2caf5",
+  "date": "2026-12-08"
  },
  "telemedicina/": {
-  "hash": "ef251d73a8b95660",
-  "date": "2026-11-28"
+  "hash": "c5138b59384c0d40",
+  "date": "2026-12-08"
  },
  "emagrecimento-e-obesidade/": {
-  "hash": "b65551839f838b6e",
-  "date": "2026-11-28"
+  "hash": "0d9dfc9df4a2448d",
+  "date": "2026-12-08"
  },
  "medicamentos-antiobesidade/": {
-  "hash": "92ed9974db5c610b",
-  "date": "2026-11-28"
+  "hash": "5e4611936e1b22e5",
+  "date": "2026-12-08"
  },
  "politica-de-privacidade/": {
-  "hash": "03012b4b142b46ae",
-  "date": "2026-11-28"
+  "hash": "22f2c15ceca1a865",
+  "date": "2026-12-08"
+ },
+ "diabetes-e-pre-diabetes/": {
+  "hash": "6bb8a45d2b48d9bd",
+  "date": "2026-12-08"
+ },
+ "tireoide-e-hormonios/": {
+  "hash": "4fc5e83dff8df227",
+  "date": "2026-12-08"
+ },
+ "nutrologia-e-massa-magra/": {
+  "hash": "b48a402012247060",
+  "date": "2026-12-08"
  }
 }

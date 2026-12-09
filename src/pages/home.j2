@@ -63,14 +63,17 @@
    <h2 class="mb-10 text-[#2C3A66]">Em que posso ajudar</h2>
    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
     {%- for s in site.services %}
-    <article class="card">
+    <article class="card flex flex-col">
      <div class="h-44 overflow-hidden">
       {{ m.picture(s.slug, s.alt, '(min-width:1024px) 364px, (min-width:768px) 46vw, 92vw') }}
      </div>
-     <div class="p-6">
+     <div class="flex flex-1 flex-col p-6">
       <span class="number">{{ '%02d'|format(loop.index) }}</span>
       <h3 class="my-3 text-[#2C3A66]">{% if s.page is defined %}<a class="title-link" href="{{ s.page }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3>
       <p>{{ s.body }}</p>
+      {%- if s.page is defined %}
+      <a class="text-link mt-auto self-start pt-4 text-sm" href="{{ s.page }}">Saiba mais</a>
+      {%- endif %}
      </div>
     </article>
     {%- endfor %}
@@ -210,7 +213,8 @@
 
  <section id="locais" class="section-pad bg-white">
   <div class="shell">
-   <h2 class="mb-10 text-[#2C3A66]">Onde atendo</h2>
+   <h2 class="mb-4 text-[#2C3A66]">Onde atendo</h2>
+   <p class="mb-10 max-w-2xl">Consultórios presenciais em Santos e Praia Grande, recebendo pacientes de toda a Baixada Santista (São Vicente, Guarujá, Cubatão e Litoral Sul), além de telemedicina para todo o Brasil.</p>
    <div class="grid gap-5 md:grid-cols-2">
     {{ m.location_card('praia_grande', title_href='endocrinologista-nutrologo-praia-grande/', anchor=false) }}
     {{ m.location_card('mendonca_costa', title_href='endocrinologista-nutrologo-santos/', anchor=false) }}
@@ -220,5 +224,5 @@
   </div>
  </section>
 
- {{ m.faq_section([site.faq.convenio, site.faq.levar, site.faq.duracao, site.faq.telemedicina, site.faq.valor, site.faq.preparo]) }}
+ {{ m.faq_section(page.faq) }}
 {% endblock %}
