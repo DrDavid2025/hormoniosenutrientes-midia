@@ -61,5 +61,15 @@ for (const w of [112, 168]) {
   await sharp(path.join(SRC, 'whatsapp.png')).resize(w, w).png({ compressionLevel: 9, palette: true }).toFile(path.join(OUT, `whatsapp-${w}.png`));
 }
 
+// mascote Nutro (ancorado na ilustração do celular, com fundo transparente)
+const nutroMeta = await sharp(path.join(SRC, 'nutro-mascote.png')).metadata();
+for (const w of [180, 280]) {
+  const h = Math.round((w * nutroMeta.height) / nutroMeta.width);
+  await sharp(path.join(SRC, 'nutro-mascote.png')).resize(w, h).webp({ quality: 86, alphaQuality: 92 }).toFile(path.join(OUT, `nutro-mascote-${w}.webp`));
+  if (w === 280) {
+    await sharp(path.join(SRC, 'nutro-mascote.png')).resize(w, h).png({ compressionLevel: 9 }).toFile(path.join(OUT, `nutro-mascote-${w}.png`));
+  }
+}
+
 fs.writeFileSync(path.join(root, 'src/img/manifest.json'), JSON.stringify(manifest, null, 1));
 for (const [k, v] of Object.entries(manifest)) console.log(k, v.ratio, JSON.stringify(v.sizes));

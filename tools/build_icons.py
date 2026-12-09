@@ -13,7 +13,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = Path(__file__).resolve().parent.parent
-NAVY, CREAM = "#2C3A66", "#F7F4EE"
+NAVY, CREAM = "#1B4D3E", "#F6F5EF"
 src = ROOT / "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2"
 font = instancer.instantiateVariableFont(TTFont(src), {"opsz": 72, "SOFT": 0, "WONK": 0, "wght": 600})
 gs, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]

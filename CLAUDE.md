@@ -37,8 +37,8 @@ explique o que foi feito em linguagem simples e entregue tudo pronto.
 
 ## Aparência
 
-O visual reproduz o site anterior: DM Sans para texto, Fraunces (eixo óptico 9) para títulos,
-azul `#2C3A66`, creme `#F7F4EE`, terracota `#9A5B34`. O tamanho base do texto é fluido
+O visual usa DM Sans para texto, Fraunces (eixo óptico 9) para títulos, verde botânico
+`#1B4D3E`, areia quente `#F6F5EF` e âmbar queimado `#AD5616`. O tamanho base do texto é fluido
 (12px no celular → 16px em telas de 1366px ou mais), igual ao original. Não usar vermelho.
 
 ## Publicação e domínio
