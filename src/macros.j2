@@ -100,9 +100,9 @@
 {%- endmacro %}
 
 {% macro bio_list() -%}
-<ul class="rounded-[1.5rem] bg-[#F6F5EF] p-6 sm:p-9">
+<ul class="self-start rounded-[1.5rem] bg-[#F6F5EF] p-6 sm:p-9">
  {%- for b in site.bio_items %}
- <li class="{% if loop.last %}border-y{% else %}border-t{% endif %} border-[#E2E1D6] py-4">{{ b[0] }} – {{ b[1] }}</li>
+ <li class="{% if loop.last %}border-y{% else %}border-t{% endif %} border-[#E2E1D6] py-4"><strong class="text-[#1B4D3E]">{{ b[0] }}</strong> – {{ b[1] }}</li>
  {%- endfor %}
 </ul>
 {%- endmacro %}

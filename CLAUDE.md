@@ -39,7 +39,7 @@ explique o que foi feito em linguagem simples e entregue tudo pronto.
 
 O visual usa DM Sans para texto, Fraunces (eixo óptico 9) para títulos, verde botânico
 `#1B4D3E`, areia quente `#F6F5EF` e âmbar queimado `#AD5616`. O tamanho base do texto é fluido
-(12px no celular → 16px em telas de 1366px ou mais), igual ao original. Não usar vermelho.
+(15px no celular → 16px em computadores), com entrelinha 1.6. Não usar vermelho.
 
 ## Publicação e domínio
 
