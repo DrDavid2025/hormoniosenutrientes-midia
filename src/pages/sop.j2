@@ -1,0 +1,111 @@
+{% extends 'layout.j2' %}
+{% block preload %}
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{ m.srcset('refeicao-equilibrada', 'avif') }}" imagesizes="(min-width:1024px) 520px, 92vw" fetchpriority="high">
+{%- endblock %}
+{% block content %}
+ <section class="hero-pad overflow-hidden">
+  <div class="shell">
+   {{ m.breadcrumb('Síndrome dos ovários policísticos (SOP)') }}
+   <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
+    <div>
+     <p class="eyebrow mb-5">Endocrinologia e Metabologia · {{ site.doctor.rqe_endo }}</p>
+     <h1 class="mb-7 text-[#1B4D3E]">Síndrome dos ovários policísticos (SOP)</h1>
+     <p class="mb-8 max-w-[39rem]">Menstruação irregular, acne, aumento de pelos e dificuldade para controlar o peso podem ter a mesma origem. A SOP é uma condição hormonal e metabólica comum, que vai muito além dos ovários — e o cuidado também precisa ir.</p>
+     <div class="hero-actions flex flex-wrap gap-3">
+      {{ m.wa_button('sop', 'Agendar avaliação', icon=true) }}<a class="button button-outline" href="#diagnostico">Como é o diagnóstico</a>
+     </div>
+    </div>
+    <div class="relative">
+     <div class="aspect-[3/2] overflow-hidden rounded-[2rem] bg-[#E2E1D6]">
+      {{ m.picture('refeicao-equilibrada', 'Imagem ilustrativa de refeição equilibrada com vegetais', '(min-width:1024px) 520px, 92vw', eager=true) }}
+     </div>
+     <span class="tag absolute -bottom-3 left-3 bg-white px-4 py-2.5 text-[#1B4D3E] shadow-lg sm:-bottom-4 sm:left-6 sm:px-5 sm:py-3">Santos · Praia Grande · Telemedicina</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-4 text-[#1B4D3E]">O que é a SOP</h2>
+   <p class="mb-10 max-w-3xl">É a alteração hormonal mais frequente em mulheres em idade reprodutiva. Reúne, em graus diferentes de uma mulher para outra, três componentes.</p>
+   <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Ovulação</p>
+     <h3 class="mb-4 text-[#1B4D3E]">Ciclos irregulares</h3>
+     <p>Menstruações espaçadas ou ausentes indicam que a ovulação não acontece todos os meses, o que também pode dificultar a gravidez.</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Andrógenos</p>
+     <h3 class="mb-4 text-[#1B4D3E]">Acne, pelos e queda de cabelo</h3>
+     <p>O excesso de hormônios androgênicos — ou a maior sensibilidade a eles — explica a acne persistente, o aumento de pelos no rosto e no corpo e o afinamento dos fios.</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Metabolismo</p>
+     <h3 class="mb-4 text-[#1B4D3E]">Resistência à insulina</h3>
+     <p>Frequente na SOP, inclusive em mulheres com peso normal, aumenta o risco de pré-diabetes, diabetes tipo 2, colesterol alterado e gordura no fígado.</p>
+    </article>
+   </div>
+   <div class="mt-8 rounded-2xl border border-[#E2E1D6] bg-[#F6F5EF] p-6 sm:p-7">
+    <p class="eyebrow mb-3">Um novo nome a caminho</p>
+    <p>Em 2026, um consenso internacional publicado na revista The Lancet propôs rebatizar a condição como <strong class="text-[#1B4D3E]">síndrome ovariana metabólica poliendócrina</strong> (PMOS, na sigla em inglês; no Brasil também aparece como SOMP). A mudança, que será adotada aos poucos, reconhece o que a prática já mostrava: não se trata de uma doença de cistos, e sim de uma condição hormonal e metabólica do corpo todo.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="diagnostico" class="section-pad">
+  <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+   <div>
+    <p class="eyebrow mb-4">Diagnóstico</p>
+    <h2 class="mb-6 text-[#1B4D3E]">Ter cistos no ultrassom não basta — nem é obrigatório</h2>
+    <p class="mb-4">Em mulheres adultas, o diagnóstico exige pelo menos dois de três critérios: ciclos irregulares, sinais clínicos ou laboratoriais de excesso de andrógenos e ovários de aspecto policístico ao ultrassom (ou hormônio antimülleriano elevado). Antes disso, é preciso descartar outras causas, como alterações da <a class="text-link" href="{{ root }}tireoide-e-hormonios/">tireoide</a>, da prolactina e das glândulas adrenais.</p>
+    <p>Em adolescentes, o ultrassom e o hormônio antimülleriano não são usados para o diagnóstico, porque ciclos irregulares e ovários com muitos folículos podem ser normais nos primeiros anos após a primeira menstruação.</p>
+   </div>
+   <div class="rounded-[1.5rem] border border-[#E2E1D6] bg-white p-6 sm:p-9">
+    <h3 class="mb-5 text-[#1B4D3E]">O que avaliamos</h3>
+    <ul class="space-y-4">
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">História e exame físico:</strong> ciclo menstrual, pele, pelos, peso e histórico familiar.</li>
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">Exames hormonais:</strong> andrógenos, tireoide, prolactina e outros, conforme o quadro, para confirmar o diagnóstico e afastar outras causas.</li>
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">Metabolismo:</strong> glicemia, hemoglobina glicada ou curva glicêmica, colesterol, triglicerídeos e enzimas do fígado.</li>
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">Composição corporal:</strong> gordura visceral e massa muscular por <a class="text-link" href="{{ root }}bioimpedancia/">bioimpedância</a>.</li>
+     <li class="border-y border-[#E2E1D6] py-4"><strong class="text-[#1B4D3E]">Bem-estar emocional:</strong> ansiedade e sintomas depressivos são mais frequentes na SOP e fazem parte da avaliação.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-4 text-[#1B4D3E]">Tratamento conforme o seu objetivo</h2>
+   <p class="mb-10 max-w-3xl">Não existe um tratamento único. A conduta depende do que mais incomoda e do momento de vida: regular o ciclo, cuidar da pele, proteger o metabolismo ou planejar uma gravidez.</p>
+   <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Estilo de vida como base</h3>
+     <p>Alimentação equilibrada, atividade física e sono adequado são recomendados para todas as mulheres com SOP, independentemente do peso, e melhoram a resistência à insulina.</p>
+    </article>
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Nutroterapia individualizada</h3>
+     <p>Carboidratos, fibras e proteínas distribuídos conforme a sua rotina, sem restrições radicais. Em quem tem excesso de peso, mesmo reduções modestas podem ajudar a regular o ciclo.</p>
+    </article>
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Medicamentos quando indicados</h3>
+     <p>Anticoncepcionais hormonais, antiandrogênicos e sensibilizadores de insulina têm indicações específicas, definidas caso a caso conforme sintomas, exames e desejo de gravidez.</p>
+    </article>
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Planejamento de gravidez</h3>
+     <p>Quando o objetivo é engravidar, o cuidado metabólico antes da concepção faz parte do tratamento, em conjunto com o ginecologista ou o especialista em reprodução.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre a SOP') }}
+
+ {{ m.medical_note('Diretriz internacional baseada em evidências para avaliação e manejo da síndrome dos ovários policísticos (2023), Sociedade Brasileira de Endocrinologia e Metabologia (SBEM) e Febrasgo') }}
+
+ {{ m.see_also([
+   ['diabetes-e-pre-diabetes/', 'Diabetes e pré-diabetes', 'Resistência à insulina, glicemia e hemoglobina glicada.'],
+   ['emagrecimento-e-obesidade/', 'Emagrecimento e obesidade', 'Redução de gordura com preservação da massa muscular.'],
+   ['ansiedade-humor-e-alimentacao/', 'Ansiedade, humor e alimentação', 'Como sono, hormônios e bem-estar emocional influenciam o apetite.']
+ ]) }}
+{% endblock %}

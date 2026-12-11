@@ -1,0 +1,108 @@
+{% extends 'layout.j2' %}
+{% block preload %}
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{ m.srcset('colesterol-e-triglicerideos', 'avif') }}" imagesizes="(min-width:1024px) 520px, 92vw" fetchpriority="high">
+{%- endblock %}
+{% block content %}
+ <section class="hero-pad overflow-hidden">
+  <div class="shell">
+   {{ m.breadcrumb('Colesterol e gordura no fígado') }}
+   <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
+    <div>
+     <p class="eyebrow mb-5">Endocrinologia e Nutrologia · Santos, Praia Grande e Telemedicina</p>
+     <h1 class="mb-7 text-[#1B4D3E]">Colesterol, triglicerídeos e gordura no fígado</h1>
+     <p class="mb-8 max-w-[39rem]">Colesterol alto, triglicerídeos elevados e esteatose hepática costumam aparecer juntos e, na maior parte do tempo, sem sintomas. Avaliamos o seu risco cardiovascular e a saúde do fígado para definir metas individuais e uma nutroterapia possível de manter — com medicamento quando há indicação.</p>
+     <div class="hero-actions flex flex-wrap gap-3">
+      {{ m.wa_button('colesterol', 'Agendar avaliação', icon=true) }}<a class="button button-outline" href="#exames">Entenda os exames</a>
+     </div>
+    </div>
+    <div class="relative">
+     <div class="aspect-[3/2] overflow-hidden rounded-[2rem] bg-[#E2E1D6]">
+      {{ m.picture('colesterol-e-triglicerideos', 'Imagem ilustrativa de refeições equilibradas preparadas com antecedência', '(min-width:1024px) 520px, 92vw', eager=true) }}
+     </div>
+     <span class="tag absolute -bottom-3 left-3 bg-white px-4 py-2.5 text-[#1B4D3E] shadow-lg sm:-bottom-4 sm:left-6 sm:px-5 sm:py-3">{{ site.doctor.crm }} · {{ site.doctor.rqe_endo }} · {{ site.doctor.rqe_nutro }}</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="exames" class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-4 text-[#1B4D3E]">O que os exames mostram</h2>
+   <p class="mb-10 max-w-3xl">Três resultados que costumam chegar juntos ao consultório e que, muitas vezes, têm a mesma raiz metabólica.</p>
+   <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Colesterol</p>
+     <h3 class="mb-4 text-[#1B4D3E]">LDL, HDL e não-HDL</h3>
+     <p>O LDL é a fração que mais se deposita na parede das artérias e participa da formação das placas de aterosclerose. O HDL e o colesterol não-HDL completam a avaliação. Não existe um número único válido para todos: a meta de LDL depende do risco cardiovascular de cada pessoa.</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Triglicerídeos</p>
+     <h3 class="mb-4 text-[#1B4D3E]">A gordura que responde à rotina</h3>
+     <p>Sobem com o excesso de açúcares, farinhas refinadas e álcool, com o ganho de gordura abdominal e com o diabetes mal controlado. Valores muito altos também aumentam o risco de pancreatite e pedem atenção mais rápida.</p>
+    </article>
+    <article class="card p-7">
+     <p class="eyebrow mb-3">Fígado</p>
+     <h3 class="mb-4 text-[#1B4D3E]">Esteatose hepática metabólica</h3>
+     <p>É o acúmulo de gordura no fígado ligado ao excesso de peso, à resistência à insulina e às alterações do colesterol — hoje a doença crônica do fígado mais comum. Em parte das pessoas, evolui com inflamação e fibrose; por isso avaliamos também o risco de fibrose, e não só a presença de gordura.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad">
+  <div class="shell grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+   <div>
+    <p class="eyebrow mb-4">Metas individualizadas</p>
+    <h2 class="mb-6 text-[#1B4D3E]">O seu risco define a sua meta</h2>
+    <p class="mb-4">A diretriz brasileira mais recente classifica o risco cardiovascular em cinco faixas — baixo, intermediário, alto, muito alto e extremo — e define metas de LDL progressivamente menores para cada uma. Por isso, o mesmo resultado de exame pode ser adequado para uma pessoa e pedir tratamento em outra.</p>
+    <p class="mb-4">Na consulta, consideramos idade, pressão arterial, glicemia, tabagismo, histórico familiar, função dos rins e composição corporal. Quando indicado, incluímos exames como a apolipoproteína B e a lipoproteína(a), cuja dosagem é recomendada ao menos uma vez na vida adulta.</p>
+    <p>Como colesterol, glicemia e gordura abdominal caminham juntos, o cuidado se integra ao acompanhamento de <a class="text-link" href="{{ root }}diabetes-e-pre-diabetes/">diabetes e pré-diabetes</a> e de <a class="text-link" href="{{ root }}emagrecimento-e-obesidade/">emagrecimento</a>.</p>
+   </div>
+   <div class="rounded-[1.5rem] border border-[#E2E1D6] bg-white p-6 sm:p-9">
+    <h3 class="mb-5 text-[#1B4D3E]">Como é o acompanhamento</h3>
+    <ul class="space-y-4">
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">Estratificação de risco:</strong> exames, histórico e, quando necessário, exames de imagem para estimar o risco cardiovascular.</li>
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">Avaliação do fígado:</strong> enzimas hepáticas, ultrassom e escores de fibrose calculados a partir de exames simples; elastografia quando indicada.</li>
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">Nutroterapia:</strong> gorduras de melhor qualidade, mais fibras, menos ultraprocessados e álcool, tudo ajustado à sua rotina.</li>
+     <li class="border-t border-[#E2E1D6] pt-4"><strong class="text-[#1B4D3E]">Composição corporal:</strong> redução da gordura visceral com preservação da massa muscular, acompanhada por <a class="text-link" href="{{ root }}bioimpedancia/">bioimpedância</a>.</li>
+     <li class="border-y border-[#E2E1D6] py-4"><strong class="text-[#1B4D3E]">Medicamentos quando indicados:</strong> estatinas e outras classes têm benefício comprovado em quem tem indicação; a decisão é sempre individual.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="section-pad bg-white">
+  <div class="shell">
+   <h2 class="mb-4 text-[#1B4D3E]">O que costuma fazer diferença</h2>
+   <p class="mb-10 max-w-3xl">Medidas com respaldo científico, adaptadas ao que cabe na sua rotina.</p>
+   <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Gorduras de melhor qualidade</h3>
+     <p>Reduzir as gorduras saturadas, evitar as trans e dar espaço a azeite, castanhas, abacate e peixes ajuda a baixar o LDL.</p>
+    </article>
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Fibras todos os dias</h3>
+     <p>Aveia, feijões, frutas, verduras e legumes aumentam a saciedade e reduzem a absorção de colesterol.</p>
+    </article>
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Menos açúcar e álcool</h3>
+     <p>Estão entre os fatores da alimentação que mais elevam os triglicerídeos e a gordura no fígado.</p>
+    </article>
+    <article class="card p-6">
+     <h3 class="mb-3 text-[#1B4D3E]">Movimento e músculo</h3>
+     <p>Exercício aeróbico e treino de força melhoram triglicerídeos, HDL e gordura no fígado, mesmo antes de grandes mudanças no peso.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ {{ m.faq_section(page.faq, heading='Perguntas frequentes sobre colesterol e gordura no fígado') }}
+
+ {{ m.medical_note('Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose (Sociedade Brasileira de Cardiologia, 2025) e diretriz brasileira sobre doença hepática esteatótica metabólica (SBEM, SBH e Abeso, 2023)') }}
+
+ {{ m.see_also([
+   ['diabetes-e-pre-diabetes/', 'Diabetes e pré-diabetes', 'Resistência à insulina, glicemia e hemoglobina glicada no mesmo acompanhamento.'],
+   ['emagrecimento-e-obesidade/', 'Emagrecimento e obesidade', 'Como reduzir a gordura visceral preservando a massa muscular.'],
+   ['bioimpedancia/', 'Bioimpedância', 'O exame que mede gordura visceral e massa magra durante a consulta.']
+ ]) }}
+{% endblock %}

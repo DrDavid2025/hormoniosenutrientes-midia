@@ -28,7 +28,11 @@
       "emagrecimento": "Olá! Vim pelo site e gostaria de agendar uma avaliação para emagrecimento.",
       "diabetes": "Olá! Vim pelo site e gostaria de agendar uma avaliação para diabetes ou pré-diabetes.",
       "tireoide": "Olá! Vim pelo site e gostaria de agendar uma avaliação de tireoide ou saúde hormonal.",
-      "nutrologia": "Olá! Vim pelo site e gostaria de agendar uma consulta de nutrologia e composição corporal."
+      "nutrologia": "Olá! Vim pelo site e gostaria de agendar uma consulta de nutrologia e composição corporal.",
+      "colesterol": "Olá! Vim pelo site e gostaria de agendar uma avaliação de colesterol, triglicerídeos ou gordura no fígado.",
+      "menopausa": "Olá! Vim pelo site e gostaria de agendar uma avaliação sobre climatério e menopausa.",
+      "sop": "Olá! Vim pelo site e gostaria de agendar uma avaliação sobre síndrome dos ovários policísticos (SOP).",
+      "humor": "Olá! Vim pelo site e gostaria de agendar uma avaliação sobre alimentação, sono e bem-estar emocional."
     }
   },
   "locations": {
@@ -115,14 +119,19 @@
       "title": "Colesterol, triglicerídeos e fígado",
       "body": "Cuidado do perfil lipídico e da esteatose hepática integrado à alimentação, ao peso e ao metabolismo, com medicamento quando necessário.",
       "alt": "Imagem ilustrativa de ingredientes para uma refeição",
-      "page": "nutrologia-e-massa-magra/#colesterol-e-figado"
+      "page": "colesterol-e-gordura-no-figado/"
     },
     {
       "slug": "ansiedade-humor-e-alimentacao",
       "title": "Ansiedade, humor e alimentação",
       "body": "Atenção à relação entre alimentação, sono, hormônios e bem-estar emocional, que se influenciam o tempo todo.",
-      "alt": "Imagem ilustrativa de prática de bem-estar"
+      "alt": "Imagem ilustrativa de prática de bem-estar",
+      "page": "ansiedade-humor-e-alimentacao/"
     }
+  ],
+  "more_topics": [
+    ["menopausa-e-climaterio/", "Menopausa e climatério"],
+    ["sindrome-dos-ovarios-policisticos/", "Síndrome dos ovários policísticos (SOP)"]
   ],
   "curiosities": [
     {

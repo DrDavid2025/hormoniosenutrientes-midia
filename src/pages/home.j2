@@ -52,6 +52,11 @@
     </article>
     {%- endfor %}
    </div>
+   <p class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2"><span class="font-medium text-[#1B4D3E]">Também acompanho:</span>
+    {%- for t in site.more_topics %}
+    <a class="mobile-nav-sub" href="{{ t[0] }}">{{ t[1] }}</a>
+    {%- endfor %}
+   </p>
    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2E1D6] bg-white p-5 sm:p-7">
     <p class="m-0 font-medium text-[#1B4D3E]">Vamos conversar sobre o cuidado que faz sentido para você?</p>
     {{ m.wa_button('geral', 'Agendar avaliação', cls='button button-outline') }}

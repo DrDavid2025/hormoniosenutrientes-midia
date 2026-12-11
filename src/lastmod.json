@@ -1,46 +1,62 @@
 {
  "/": {
-  "hash": "2c7d176c288c6c36",
-  "date": "2026-12-09"
+  "hash": "f15ca3cfc3af0e2b",
+  "date": "2026-12-10"
  },
  "endocrinologista-nutrologo-santos/": {
-  "hash": "67ca6d88d0576554",
-  "date": "2026-12-09"
+  "hash": "d6330e1f79fbfa3e",
+  "date": "2026-12-10"
  },
  "endocrinologista-nutrologo-praia-grande/": {
-  "hash": "edf649980984a39b",
-  "date": "2026-12-09"
+  "hash": "f58dd7ee44205c9a",
+  "date": "2026-12-10"
  },
  "bioimpedancia/": {
-  "hash": "fce8c5521c949a73",
-  "date": "2026-12-09"
+  "hash": "33f3e3b5a539c273",
+  "date": "2026-12-10"
  },
  "telemedicina/": {
-  "hash": "16fcd18f0a696c83",
-  "date": "2026-12-09"
+  "hash": "ed213f485b6a6c52",
+  "date": "2026-12-10"
  },
  "emagrecimento-e-obesidade/": {
-  "hash": "7b509a76a4aaf9cd",
-  "date": "2026-12-09"
+  "hash": "034b7c52468124ab",
+  "date": "2026-12-10"
  },
  "medicamentos-antiobesidade/": {
-  "hash": "a418178ac88edfa5",
-  "date": "2026-12-09"
+  "hash": "7c1a8748900e9c8c",
+  "date": "2026-12-10"
  },
  "politica-de-privacidade/": {
-  "hash": "6e5e19c0fe520314",
-  "date": "2026-12-09"
+  "hash": "39a2bbce6a6851fb",
+  "date": "2026-12-10"
  },
  "diabetes-e-pre-diabetes/": {
-  "hash": "36f7f50b23c3c9b6",
-  "date": "2026-12-09"
+  "hash": "530036e17a0ab57f",
+  "date": "2026-12-10"
  },
  "tireoide-e-hormonios/": {
-  "hash": "3a1d2e6ec6968458",
-  "date": "2026-12-09"
+  "hash": "a710fe0b8c891a5b",
+  "date": "2026-12-10"
  },
  "nutrologia-e-massa-magra/": {
-  "hash": "8a4575fb874c2596",
-  "date": "2026-12-09"
+  "hash": "717265b9096d705d",
+  "date": "2026-12-10"
+ },
+ "colesterol-e-gordura-no-figado/": {
+  "hash": "c99c9e554e76663c",
+  "date": "2026-12-10"
+ },
+ "menopausa-e-climaterio/": {
+  "hash": "e30ce8b98c0b0f43",
+  "date": "2026-12-10"
+ },
+ "sindrome-dos-ovarios-policisticos/": {
+  "hash": "27d4c2d9abb456b9",
+  "date": "2026-12-10"
+ },
+ "ansiedade-humor-e-alimentacao/": {
+  "hash": "5a82131ed98e043d",
+  "date": "2026-12-10"
  }
 }

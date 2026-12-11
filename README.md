@@ -21,6 +21,10 @@ do Canva marcado como `noindex`.
 | `/diabetes-e-pre-diabetes/` | Diabetes, pré-diabetes e resistência à insulina |
 | `/tireoide-e-hormonios/` | Tireoide, metabolismo e distúrbios hormonais |
 | `/nutrologia-e-massa-magra/` | Nutrologia médica, ganho de massa magra e metabolismo |
+| `/colesterol-e-gordura-no-figado/` | Colesterol, triglicerídeos e esteatose hepática |
+| `/menopausa-e-climaterio/` | Menopausa e climatério |
+| `/sindrome-dos-ovarios-policisticos/` | Síndrome dos ovários policísticos (SOP) |
+| `/ansiedade-humor-e-alimentacao/` | Ansiedade, humor e alimentação (fome emocional) |
 | `/medicamentos-antiobesidade/` | Guia educativo |
 | `/politica-de-privacidade/` | Política de Privacidade (LGPD) |
 
