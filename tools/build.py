@@ -59,9 +59,9 @@ PAGES = [
         "path": "",
         "nav": "Início",
         "group": "atendimento",
-        "title": "Dr. David Brito Jr | Endocrinologista e Nutrólogo",
-        "og_title": "Dr. David Brito Jr: Endocrinologista e Nutrólogo em Santos e Praia Grande",
-        "description": "Endocrinologista (RQE 130.471) e Nutrólogo (RQE 33.420) em Santos, Praia Grande e Telemedicina. Bioimpedância, obesidade, diabetes, tireoide e nutroterapia.",
+        "title": "Endocrinologista e nutrólogo em Santos e Praia Grande | Dr. David",
+        "og_title": "Endocrinologista e nutrólogo em Santos e Praia Grande | Dr. David Brito Jr",
+        "description": "Endocrinologista e nutrólogo em Santos, Praia Grande e na Baixada Santista. Bioimpedância, obesidade, diabetes, tireoide e telemedicina. CRM-SP 112.166.",
         "faq": [F["diferenca"], F["convenio"], F["levar"], F["duracao"], F["telemedicina"], F["valor"], F["preparo"]],
     },
     {
@@ -174,7 +174,7 @@ PAGES = [
         "nav": "Emagrecimento e obesidade",
         "crumb": "Emagrecimento e obesidade",
         "group": "especialidades",
-        "title": "Tratamento da Obesidade e Emagrecimento | Dr. David Brito Jr",
+        "title": "Obesidade e emagrecimento em Santos e Praia Grande | Dr. David",
         "description": "Tratamento médico da obesidade e emagrecimento em Santos, Praia Grande e telemedicina: bioimpedância, proteção muscular, nutroterapia e Projeto 90 Dias.",
         "wa": "emagrecimento",
         "faq": [
@@ -219,7 +219,7 @@ PAGES = [
         "nav": "Tireoide e distúrbios hormonais",
         "crumb": "Tireoide e hormônios",
         "group": "especialidades",
-        "title": "Tireoide e Distúrbios Hormonais | Dr. David Brito Jr",
+        "title": "Tireoide e hormônios em Santos e Praia Grande | Dr. David",
         "og_title": "Tireoide, Menopausa e Distúrbios Hormonais | Dr. David Brito Jr",
         "description": "Endocrinologista em Santos, Praia Grande e telemedicina para hipotireoidismo, hipertireoidismo, nódulos, climatério, menopausa, SOMP (SOP) e saúde hormonal.",
         "wa": "tireoide",
@@ -264,7 +264,7 @@ PAGES = [
         "nav": "Colesterol e gordura no fígado",
         "crumb": "Colesterol e gordura no fígado",
         "group": "especialidades",
-        "title": "Colesterol Alto e Gordura no Fígado | Dr. David Brito Jr",
+        "title": "Colesterol e gordura no fígado em Santos e Praia Grande | Dr. David",
         "og_title": "Colesterol, Triglicerídeos e Gordura no Fígado | Dr. David Brito Jr",
         "description": "Colesterol alto, triglicerídeos e esteatose hepática (gordura no fígado) em Santos, Praia Grande e telemedicina: metas por risco, exames e nutroterapia.",
         "wa": "colesterol",
@@ -474,6 +474,10 @@ def node_person() -> dict:
             {"@type": "Organization", "name": "Associação Brasileira de Nutrologia (ABRAN)"},
         ],
         "workLocation": [{"@id": location_id(k)} for k in L],
+        "areaServed": [
+            {"@type": "City", "name": city}
+            for city in ("Santos", "Praia Grande", "São Vicente", "Guarujá", "Cubatão", "Mongaguá", "Itanhaém")
+        ],
     }
 
 

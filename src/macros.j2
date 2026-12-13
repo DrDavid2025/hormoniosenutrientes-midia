@@ -32,6 +32,10 @@
 </nav>
 {%- endmacro %}
 
+{% macro onde(presencial=false) -%}
+<p class="mb-8 max-w-[39rem]">{% if presencial %}A bioimpedância é feita no consultório, em <a class="text-link" href="{{ root }}endocrinologista-nutrologo-santos/">Santos</a> e em <a class="text-link" href="{{ root }}endocrinologista-nutrologo-praia-grande/">Praia Grande</a>.{% else %}Atendo em <a class="text-link" href="{{ root }}endocrinologista-nutrologo-santos/">Santos</a>, em <a class="text-link" href="{{ root }}endocrinologista-nutrologo-praia-grande/">Praia Grande</a> e por <a class="text-link" href="{{ root }}telemedicina/">telemedicina</a>.{% endif %}</p>
+{%- endmacro %}
+
 {% macro location_card(key, h='h3', title_href=none, anchor=true) -%}
 {%- set l = site.locations[key] -%}
 <article class="card flex flex-col p-7"{% if anchor %} id="{{ l.id }}"{% endif %}>
