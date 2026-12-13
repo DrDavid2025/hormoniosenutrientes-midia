@@ -1,0 +1,42 @@
+{% set screens = [
+ ('hoje','Hoje','O dia em uma tela','Confira a próxima refeição, marque os copos de água e registre o movimento do dia.'),
+ ('trocas','Trocas','O que vai no prato amanhã?','Escolha uma substituição, planeje as refeições da semana e monte a lista de compras com o que falta em casa.'),
+ ('sos','SOS','Uma pausa para retomar a rotina','Faça uma pausa guiada ou consulte os passos para voltar às suas escolhas na próxima refeição.'),
+ ('jornada','Jornada','Da consulta à reavaliação','Veja em que semana você está, acompanhe suas metas e confira quando planejar o retorno.'),
+ ('conquistas','Conquistas','Pequenos hábitos ao longo do tempo','Reveja seus registros de sono, água e movimento. Cada conquista mostra um hábito que você já praticou.')
+] %}
+{% set full = page.key == 'aplicativo' %}
+<section class="app-show" id="aplicativo">
+ <div class="shell app-grid">
+  <div class="app-about">
+   <p class="eyebrow kicker">Entre as consultas</p>
+   {% if full %}<h1>Nutroterapia <em>de Bolso</em></h1>{% else %}<h2>Nutroterapia <em>de Bolso</em></h2>{% endif %}
+   <p>O que trocar no almoço? O que comprar para a semana? No aplicativo do consultório, você encontra as opções da sua nutroterapia na hora de escolher.</p>
+   <div role="tablist" aria-label="Escolha uma tela do aplicativo">
+    {% for id,label,title,text in screens %}
+     <button type="button" id="tab-{{ id }}" role="tab" class="app-tab" aria-controls="panel-{{ id }}" aria-selected="{{ 'true' if id=='trocas' else 'false' }}" tabindex="{{ '0' if id=='trocas' else '-1' }}">{{ label }}</button>
+    {% endfor %}
+   </div>
+  </div>
+  {% for id,label,title,text in screens %}
+  <div role="tabpanel" id="panel-{{ id }}" aria-labelledby="tab-{{ id }}" {% if id!='trocas' %}hidden{% endif %}>
+   <div class="demo-caption">
+    <strong>{{ title }}</strong>
+    <p>{{ text }}</p>
+   </div>
+   <div class="demo-device">
+    <img src="{{ root }}assets/img/app-{{ id }}.webp" alt="Tela {{ label }} do Nutroterapia de Bolso com dados fictícios" width="640" height="1346" loading="{{ 'eager' if full and id=='trocas' else 'lazy' }}">
+    <div class="demo-targets" aria-hidden="true">
+     {% for target,tab,_,_ in screens %}
+      <button type="button" data-screen="{{ target }}" tabindex="-1">{{ tab }}</button>
+     {% endfor %}
+    </div>
+   </div>
+  </div>
+  {% endfor %}
+  <div class="app-foot">
+   {% if not full %}<a href="{{ root }}nutroterapia-de-bolso/">Conheça o aplicativo <span aria-hidden="true">→</span></a>{% endif %}
+   <p>Prévia com dados fictícios. Selecione uma aba para mudar de tela.</p>
+  </div>
+ </div>
+</section>

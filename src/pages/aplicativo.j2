@@ -1,0 +1,25 @@
+{% extends 'layout.j2' %}
+{% block content %}
+ {% include 'app-demo.j2' %}
+ <section class="shell section-pad">
+  <p class="eyebrow kicker">Na prática</p>
+  <h2 class="mt-4 mb-7 text-[#1B4D3E]">Da lista de compras à próxima consulta</h2>
+  <div class="grid gap-6 md:grid-cols-3">
+   <div class="training">
+    <h3 class="mb-3">No mercado</h3>
+    <p>Escolha as refeições de cada dia e informe o que já tem em casa. A lista de compras desconta esses itens e organiza o restante por setor.</p>
+   </div>
+   <div class="training">
+    <h3 class="mb-3">Durante o dia</h3>
+    <p>Registre as refeições e use o cronômetro para acompanhar uma caminhada. A balança da energia compara estimativas de consumo e gasto com base nos seus registros.</p>
+   </div>
+   <div class="training">
+    <h3 class="mb-3">Ao longo das semanas</h3>
+    <p>Acompanhe a evolução das suas medidas na Jornada. Se quiser, também pode comparar fotos no Evolutivo visual. As fotos ficam no seu aparelho.</p>
+   </div>
+  </div>
+  <h2 class="mt-8 mb-3 text-[#1B4D3E]">Como acessar</h2>
+  <p class="max-w-3xl">O aplicativo é uma cortesia para pacientes do programa de acompanhamento. O acesso é pessoal, pelo QR code do relatório de nutroterapia. Nesta página, as telas são apenas demonstrativas.</p>
+  <a href="{{ root }}#como-funciona" class="button button-outline mt-6">Como funciona a consulta</a>
+ </section>
+{% endblock %}

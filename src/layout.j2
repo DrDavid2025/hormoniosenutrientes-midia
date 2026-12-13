@@ -46,9 +46,19 @@
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="sticky top-0 z-40 border-b border-[#E2E1D6] bg-[#F6F5EF]/95 backdrop-blur-md">
  <div class="shell flex min-h-[68px] lg:min-h-[78px] items-center justify-between gap-4">
-  <a href="{{ home }}#inicio" class="shrink min-w-0 no-underline text-[#1B4D3E]"><span class="brand-name block">{{ site.brand }}</span><span class="brand-sub block">{{ site.brand_sub }}</span></a>
+  <a href="{{ home }}#inicio" class="db-brand">
+   <span class="db-mark" aria-hidden="true">DB</span>
+   <span><span class="brand-name block">{{ site.doctor.name }}</span><span class="brand-sub block">Endocrinologia e Nutrologia</span></span>
+  </a>
   <nav id="desktop-nav" aria-label="Navegação principal" class="flex items-center gap-5">
-   <a class="nav-link" href="{{ home }}#servicos">Especialidades</a><a class="nav-link" href="{{ root }}bioimpedancia/">Bioimpedância</a><a class="nav-link" href="{{ home }}#como-funciona">Como funciona</a><a class="nav-link" href="{{ home }}#sobre">Sobre</a><a class="nav-link" href="{{ home }}#locais">Locais</a><a class="nav-link" href="{{ home }}#duvidas">Dúvidas</a> <a class="button button-primary whitespace-nowrap" href="{{ wa[page.wa or 'geral'] }}" target="_blank" rel="noopener noreferrer">{{ m.icon_chat() }}<span>Agendar consulta</span></a>
+   <a class="nav-link" href="{{ home }}#servicos">Especialidades</a>
+   <a class="nav-link" href="{{ root }}bioimpedancia/">Bioimpedância</a>
+   <a class="nav-link" href="{{ home }}#aplicativo">Aplicativo</a>
+   <a class="nav-link" href="{{ home }}#como-funciona">Consulta</a>
+   <a class="nav-link" href="{{ home }}#sobre">Sobre</a>
+   <a class="nav-link" href="{{ home }}#locais">Locais</a>
+   <a class="nav-link" href="{{ home }}#duvidas">Dúvidas</a>
+   {{ m.wa_button(page.wa or 'geral', 'Agendar consulta', icon=true) }}
   </nav>
   <div class="flex shrink-0 items-center gap-2">
    <a id="mobile-cta" class="button button-primary min-h-[42px] px-4 py-2 text-sm" href="{{ wa[page.wa or 'geral'] }}" target="_blank" rel="noopener noreferrer">Agendar</a> <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="min-h-[42px] min-w-[42px] rounded-lg border border-[#1B4D3E] px-3 py-2 leading-6 text-[#1B4D3E]">☰</button>
@@ -67,6 +77,7 @@
    <a href="{{ root }}ansiedade-humor-e-alimentacao/" class="mobile-nav-sub">Alimentação e humor</a>
   </div>
   <a href="{{ root }}bioimpedancia/" class="mobile-nav-link">Bioimpedância</a>
+  <a href="{{ home }}#aplicativo" class="mobile-nav-link">Nutroterapia de Bolso</a>
   <a href="{{ home }}#como-funciona" class="mobile-nav-link">Como funciona</a>
   <a href="{{ home }}#sobre" class="mobile-nav-link">Sobre</a>
   <a href="{{ home }}#locais" class="mobile-nav-link">Locais (Santos · Praia Grande · Online)</a>
@@ -111,6 +122,7 @@
    </div>
   </nav>
   <div class="mb-6 flex flex-wrap gap-6">
+   <a class="text-link py-1.5" href="{{ site.doctor.linkedin_url }}" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
    <a class="inline-block py-1.5 text-[#1B4D3E] underline" href="{{ site.doctor.instagram_url }}" target="_blank" rel="noopener noreferrer me">Instagram {{ site.doctor.instagram_handle }}</a><a class="inline-block py-1.5 text-[#1B4D3E] underline" href="{{ root }}politica-de-privacidade/">Política de Privacidade (LGPD)</a>
   </div>
   <p class="border-t border-[#E2E1D6] pt-6 text-sm text-[#52665E]">As informações deste site têm caráter educativo e não substituem a consulta médica. Imagens ilustrativas. © {{ site.year }} {{ site.company }}.</p>

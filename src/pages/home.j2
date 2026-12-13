@@ -1,35 +1,48 @@
 {% extends 'layout.j2' %}
 {% block preload %}
-<link rel="preload" as="image" type="image/avif" imagesrcset="{{ m.srcset('dr-david-brito-jr-endocrinologista-nutrologo', 'avif') }}" imagesizes="(min-width:1024px) 498px, 92vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{ m.srcset('dr-david-brito-jr-consultorio', 'avif') }}" imagesizes="(min-width:1100px) 480px, (min-width:720px) 40vw, 92vw" fetchpriority="high">
 {%- endblock %}
 {% block content %}
- <section id="inicio" class="hero-pad overflow-hidden">
-  <div class="shell grid items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-12">
-   <div>
-    <h1 class="mb-5 text-[#1B4D3E] lg:mb-6"><span class="eyebrow mb-4 block">Endocrinologista e Nutrólogo · Santos e Praia Grande</span> <span class="block">Seu peso é só um número. Vamos descobrir o que está por trás dele.</span></h1>
-    <p class="mb-7 max-w-[39rem]">Sou o Dr. David Brito Jr. Com avaliação de composição corporal, exames e hábitos, montamos uma nutroterapia feita para o seu corpo e a sua rotina. Atendo em Santos, Praia Grande e por telemedicina para todo o Brasil.</p>
-    <div class="hero-actions flex flex-wrap gap-3">
-     {{ m.wa_button('geral', 'Agendar consulta', icon=true) }}<a class="button button-outline" href="#servicos">Ver especialidades</a>
+ <section id="inicio" class="welcome">
+  <div class="shell intro">
+   <div class="intro-copy">
+    <p class="eyebrow kicker">Santos, Praia Grande e telemedicina</p>
+    <h1>Seus hormônios,<br>seu metabolismo,<br><em>sua saúde.</em></h1>
+    <p class="intro-lead">Sou o Dr. David Brito Jr. Integro Endocrinologia e Nutrologia no cuidado do diabetes, da tireoide, do peso e da composição corporal, com atenção à sua rotina.</p>
+    <div class="intro-actions">
+     {{ m.wa_button('geral', 'Agendar consulta', icon=true) }}
+     <a href="#servicos">Ver especialidades <span aria-hidden="true">↓</span></a>
     </div>
    </div>
-   <div class="relative">
-    <div class="aspect-[4/3.9] sm:aspect-[4/4.3] overflow-hidden rounded-[1.75rem] bg-[#E2E1D6] lg:rounded-[2rem]">
-     {{ m.picture('dr-david-brito-jr-endocrinologista-nutrologo', 'Dr. David Brito Jr, endocrinologista e nutrólogo, usando terno diante de fundo azul', '(min-width:1024px) 498px, 92vw', eager=true) }}
-    </div>
-    <span class="tag absolute -bottom-3 left-3 bg-white px-4 py-2.5 text-[#1B4D3E] shadow-lg sm:-bottom-4 sm:left-6 sm:px-5 sm:py-3">Telemedicina para todo o Brasil</span>
+   <div class="portrait">
+    {{ m.picture('dr-david-brito-jr-consultorio', 'Dr. David Brito Jr de jaleco no consultório', '(min-width:1100px) 480px, (min-width:720px) 40vw, 92vw', eager=true) }}
    </div>
   </div>
  </section>
 
- <section class="bg-[#1B4D3E] py-7 text-white lg:py-8" aria-label="Registro profissional e formação">
-  <ul class="shell grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-   <li class="border-l border-white/35 pl-4"><span class="label-caps block opacity-85">Registro</span>{{ site.doctor.crm }}</li>
-   <li class="border-l border-white/35 pl-4"><span class="label-caps block opacity-85">Endocrinologia e Metabologia</span>{{ site.doctor.rqe_endo }}</li>
-   <li class="border-l border-white/35 pl-4"><span class="label-caps block opacity-85">Nutrologia</span>{{ site.doctor.rqe_nutro }}</li>
-   <li class="border-l border-white/35 pl-4"><span class="label-caps block opacity-85">Formação complementar</span>Preceptorship in Obesity Medicine and Nutrition – Massachusetts General Hospital (Boston, EUA)</li>
-   <li class="border-l border-white/35 pl-4"><span class="label-caps block opacity-85">Sociedades</span>Membro da SBEM e da ABRAN</li>
-  </ul>
- </section>
+ <nav class="locations-bar" aria-label="Escolha onde prefere ser atendido">
+  <div class="shell">
+   {% for name,detail,path in [
+    ('Santos',site.locations.mendonca_costa.district,'endocrinologista-nutrologo-santos/'),
+    ('Praia Grande',site.locations.praia_grande.district,'endocrinologista-nutrologo-praia-grande/'),
+    ('Telemedicina','Todo o Brasil','telemedicina/')] %}
+   <a href="{{ path }}">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+     {% if loop.last %}<rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/>
+     {% else %}<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>{% endif %}
+    </svg>
+    <span><strong>{{ name }}</strong>{{ detail }}</span>
+    <svg class="arrow" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+   </a>
+   {% endfor %}
+  </div>
+ </nav>
+ <div class="shell credentials">
+  <p><b>{{ site.doctor.crm }}</b>Médico</p>
+  <p><b>{{ site.doctor.rqe_endo }}</b>Endocrinologia e Metabologia</p>
+  <p><b>{{ site.doctor.rqe_nutro }}</b>Nutrologia</p>
+  <p><b>SBEM e ABRAN</b>Sociedades médicas das quais sou membro</p>
+ </div>
 
  <section id="servicos" class="section-pad">
   <div class="shell">
@@ -76,6 +89,7 @@
   </div>
  </section>
 
+ {% include 'app-demo.j2' %}
  <section id="como-funciona" class="section-pad">
   <div class="shell">
    <h2 class="mb-3 text-[#1B4D3E]">Como funciona a avaliação</h2>
@@ -90,7 +104,7 @@
     <p class="eyebrow mb-3">Seu relatório</p>
     <h2 class="mb-5 text-[#1B4D3E]">O que você leva para casa</h2>
     <p class="max-w-xl">O relatório de nutroterapia personalizado faz parte do programa de acompanhamento apresentado na consulta, conforme o objetivo de cada paciente. Ele explica seus resultados e transforma a nutroterapia em passos práticos.</p>
-    <p class="mt-6 rounded-2xl bg-[#F6F5EF] p-6 text-[#1B4D3E]">E no celular: o Nutroterapia de Bolso deixa sua nutroterapia à mão durante o ciclo de 90 dias.</p>
+    <a class="text-link mt-5 inline-block" href="nutroterapia-de-bolso/">Conheça o Nutroterapia de Bolso</a>
    </div>
    <ol class="space-y-3">
     <li class="card p-5">1 Seus resultados explicados.</li>
@@ -99,29 +113,6 @@
     <li class="card p-5">4 Tabelas de substituição.</li>
     <li class="card p-5">5 Manual da Vida Real: prato ideal, régua da mão, restaurante e delivery, plano B para os dias corridos.</li>
    </ol>
-  </div>
-  <div class="shell mt-10">
-   <div class="rounded-[1.5rem] border border-[#E2E1D6] bg-[#F6F5EF] p-6 sm:p-8">
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-     <h3 class="text-[#1B4D3E]">Nutroterapia de Bolso</h3>
-     <span class="tag bg-[#1B4D3E] px-4 py-2 text-white">Exclusivo para pacientes</span>
-    </div>
-    <p class="mb-5">Prévia ilustrativa das orientações do programa, não uma área de acesso ao aplicativo.</p>
-    <div role="tablist" aria-label="Prévia do Nutroterapia de Bolso" class="mb-5 flex flex-wrap gap-2">
-     <button id="tab-real" role="tab" aria-selected="true" aria-controls="panel-real" type="button" class="app-tab rounded-full px-4 py-2.5 text-sm font-medium">Vida Real</button><button id="tab-swaps" role="tab" aria-selected="false" aria-controls="panel-swaps" type="button" tabindex="-1" class="app-tab rounded-full px-4 py-2.5 text-sm font-medium">Substituições</button><button id="tab-cycle" role="tab" aria-selected="false" aria-controls="panel-cycle" type="button" tabindex="-1" class="app-tab rounded-full px-4 py-2.5 text-sm font-medium">Ciclo 90d</button>
-    </div>
-    <div class="rounded-2xl border border-[#E2E1D6] bg-white p-6">
-     <div id="panel-real" role="tabpanel" aria-labelledby="tab-real">
-      <p>Vida Real · Ideias para montar o prato, adaptar escolhas no restaurante e ter um plano B nos dias corridos.</p>
-     </div>
-     <div id="panel-swaps" role="tabpanel" aria-labelledby="tab-swaps" hidden>
-      <p>Substituições · Exemplos ilustrativos de trocas alimentares para conversar e personalizar durante o acompanhamento.</p>
-     </div>
-     <div id="panel-cycle" role="tabpanel" aria-labelledby="tab-cycle" hidden>
-      <p>Ciclo 90d · Um jeito simples de visualizar o ponto de partida, os ajustes de rota e a reavaliação planejada.</p>
-     </div>
-    </div>
-   </div>
   </div>
  </section>
 
@@ -144,6 +135,8 @@
   </div>
  </section>
 
+ <details class="extras">
+ <summary class="shell">Curiosidades e mitos sobre saúde</summary>
  <section id="curiosidades" class="section-pad bg-white">
   <div class="shell">
    <h2 class="mb-3 text-[#1B4D3E]">Você sabia?</h2>
@@ -171,17 +164,18 @@
    {{ m.myths_grid() }}
   </div>
  </section>
+ </details>
 
  <section id="sobre" class="section-pad bg-white">
   <div class="shell grid items-center gap-10 lg:grid-cols-[.78fr_1.22fr] lg:gap-12">
    <div class="aspect-[4/4.6] overflow-hidden rounded-[1.75rem] bg-[#E2E1D6] lg:rounded-[2rem]">
-    {{ m.picture('dr-david-brito-jr-consultorio', 'Dr. David Brito Jr usando jaleco branco e estetoscópio', '(min-width:1024px) 433px, 92vw') }}
+    {{ m.picture('dr-david-brito-jr-endocrinologista-nutrologo', 'Dr. David Brito Jr de terno', '(min-width:1024px) 433px, 92vw') }}
    </div>
    <div>
     <p class="eyebrow mb-3">Sobre mim</p>
     <h2 class="mb-6 text-[#1B4D3E]">Ciência, cuidado e o corpo como um todo</h2>
     <p class="mb-4">Dedico minha carreira à saúde e ao bem-estar, com foco no diagnóstico e no tratamento dos distúrbios hormonais e em intervenções nutricionais para uma vida mais saudável. Minha prática se baseia em atualização científica constante e em um atendimento personalizado, centrado nas necessidades de cada paciente.</p>
-    <p class="mb-4">Trabalho com uma abordagem que considera o corpo como um todo, buscando o equilíbrio metabólico e hormonal por meio de intervenções clínicas e nutricionais fundamentadas em evidências científicas.</p>
+    <p class="training"><b>Formação complementar</b>Preceptorship in Obesity Medicine and Nutrition – Massachusetts General Hospital (Boston, EUA)</p>
     <p class="mb-4">Atuo em consultório particular em Santos e Praia Grande, em ambulatórios de especialidades de serviços privados de saúde e no SUS, no Núcleo Especializado em Obesidade e Metabolismo de Praia Grande, além de atender por telemedicina pacientes de todo o Brasil.</p>
     <p class="font-serif italic text-[#AD5616]">Também pai, escritor e piloto nas horas vagas.</p>
     <a class="button button-outline mt-5" href="{{ site.doctor.instagram_url }}" target="_blank" rel="noopener noreferrer me">{{ m.icon_instagram() }}<span>Acompanhe no Instagram</span></a>

@@ -1,62 +1,66 @@
 {
  "/": {
-  "hash": "f15ca3cfc3af0e2b",
-  "date": "2026-12-10"
+  "hash": "3aac9c93d49c3dfc",
+  "date": "2026-12-12"
  },
  "endocrinologista-nutrologo-santos/": {
-  "hash": "d6330e1f79fbfa3e",
-  "date": "2026-12-10"
+  "hash": "810ac55c3b950ebd",
+  "date": "2026-12-12"
  },
  "endocrinologista-nutrologo-praia-grande/": {
-  "hash": "f58dd7ee44205c9a",
-  "date": "2026-12-10"
+  "hash": "c90754d65feaf553",
+  "date": "2026-12-12"
  },
  "bioimpedancia/": {
-  "hash": "33f3e3b5a539c273",
-  "date": "2026-12-10"
+  "hash": "ffadb22f7c4520e8",
+  "date": "2026-12-12"
  },
  "telemedicina/": {
-  "hash": "ed213f485b6a6c52",
-  "date": "2026-12-10"
+  "hash": "0e72c3acb1f741d9",
+  "date": "2026-12-12"
  },
  "emagrecimento-e-obesidade/": {
-  "hash": "034b7c52468124ab",
-  "date": "2026-12-10"
+  "hash": "761ab08e496cc9ad",
+  "date": "2026-12-12"
  },
  "medicamentos-antiobesidade/": {
-  "hash": "7c1a8748900e9c8c",
-  "date": "2026-12-10"
+  "hash": "0f9107e15d73c63c",
+  "date": "2026-12-12"
  },
  "politica-de-privacidade/": {
-  "hash": "39a2bbce6a6851fb",
-  "date": "2026-12-10"
+  "hash": "738c8d9dc0baf4b8",
+  "date": "2026-12-12"
  },
  "diabetes-e-pre-diabetes/": {
-  "hash": "530036e17a0ab57f",
-  "date": "2026-12-10"
+  "hash": "6901e050215322d7",
+  "date": "2026-12-12"
  },
  "tireoide-e-hormonios/": {
-  "hash": "a710fe0b8c891a5b",
-  "date": "2026-12-10"
+  "hash": "ca9ec41a8f751b37",
+  "date": "2026-12-12"
  },
  "nutrologia-e-massa-magra/": {
-  "hash": "717265b9096d705d",
-  "date": "2026-12-10"
+  "hash": "2090d82757d9ea34",
+  "date": "2026-12-12"
  },
  "colesterol-e-gordura-no-figado/": {
-  "hash": "c99c9e554e76663c",
-  "date": "2026-12-10"
+  "hash": "9526ea9720d9767b",
+  "date": "2026-12-12"
  },
  "menopausa-e-climaterio/": {
-  "hash": "e30ce8b98c0b0f43",
-  "date": "2026-12-10"
+  "hash": "7af28924be85d23e",
+  "date": "2026-12-12"
  },
  "sindrome-dos-ovarios-policisticos/": {
-  "hash": "27d4c2d9abb456b9",
-  "date": "2026-12-10"
+  "hash": "ce5ac98a7a8c32a9",
+  "date": "2026-12-12"
  },
  "ansiedade-humor-e-alimentacao/": {
-  "hash": "5a82131ed98e043d",
-  "date": "2026-12-10"
+  "hash": "ff5af603fb546658",
+  "date": "2026-12-12"
+ },
+ "nutroterapia-de-bolso/": {
+  "hash": "5022b20bb79bf8a5",
+  "date": "2026-12-12"
  }
 }

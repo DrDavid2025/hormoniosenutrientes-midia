@@ -71,5 +71,11 @@ for (const w of [180, 280]) {
   }
 }
 
+// Capturas do app com a ficha fictícia do ambiente de demonstração.
+for (const screen of ['hoje', 'trocas', 'sos', 'jornada', 'conquistas']) {
+  await sharp(path.join(SRC, `app-${screen}.png`)).resize(640)
+    .webp({ quality: 90 }).toFile(path.join(OUT, `app-${screen}.webp`));
+}
+
 fs.writeFileSync(path.join(root, 'src/img/manifest.json'), JSON.stringify(manifest, null, 1));
 for (const [k, v] of Object.entries(manifest)) console.log(k, v.ratio, JSON.stringify(v.sizes));

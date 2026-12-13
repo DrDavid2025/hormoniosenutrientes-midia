@@ -20,6 +20,12 @@
       toggle.textContent = open ? '✕' : '☰';
     });
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
   }
 
   /* guia que abre e fecha na página inicial */
@@ -49,11 +55,29 @@
       }
     });
   });
+  document.querySelectorAll('.demo-device').forEach(function (device) {
+    var start;
+    device.addEventListener('click', function (event) {
+      var key = event.target.dataset.screen;
+      if (key) $('tab-' + key).click();
+    });
+    device.addEventListener('touchstart', function (event) {
+      start = event.touches[0];
+    }, {passive: true});
+    device.addEventListener('touchend', function (event) {
+      if (!start) return;
+      var dx = event.changedTouches[0].clientX - start.clientX;
+      var dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      var current = tabs.indexOf($(device.parentElement.getAttribute('aria-labelledby')));
+      selectTab((current + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length);
+    });
+  });
 
   /* faixa de vídeo: toca quando aparece na tela, com botões de pausa e de som */
   var video = $('routine-video'), sound = $('video-sound-toggle'), play = $('video-play-toggle');
   if (video && sound && play) {
-    var wantSound = true, unlockActive = false;
+    var pausedByUser = false;
     var sync = function () {
       var muted = video.muted;
       sound.setAttribute('aria-label', muted ? 'Ativar som' : 'Desativar som');
@@ -63,47 +87,25 @@
       $('video-play-label').textContent = video.paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
       play.querySelector('[aria-hidden]').textContent = video.paused ? '▶' : 'Ⅱ';
     };
-    var events = ['click', 'touchend', 'keydown'];
-    var removeUnlock = function () {
-      if (!unlockActive) return;
-      events.forEach(function (type) { document.removeEventListener(type, unlock, true); });
-      unlockActive = false;
-    };
-    var unlock = function (event) {
-      if (event.target === sound || event.target === play) return;
-      if (wantSound && video.muted) { video.muted = false; sync(); removeUnlock(); }
-    };
-    var armUnlock = function () {
-      if (wantSound && video.muted && !unlockActive) {
-        events.forEach(function (type) { document.addEventListener(type, unlock, true); });
-        unlockActive = true;
-      }
-    };
-    var playWithSound = function () {
-      video.muted = false; sync();
-      var attempt = video.play();
-      if (attempt && typeof attempt.catch === 'function') {
-        attempt.catch(function () { video.muted = true; sync(); armUnlock(); return video.play().catch(function () {}); });
-      }
-    };
-    video.muted = false;
+    video.muted = true;
     sound.addEventListener('click', function () {
-      if (video.muted) { wantSound = true; video.muted = false; } else { wantSound = false; video.muted = true; removeUnlock(); }
+      video.muted = !video.muted;
       sync();
     });
     play.addEventListener('click', function () {
-      if (video.paused) { if (wantSound) playWithSound(); else video.play().catch(sync); } else { video.pause(); }
+      pausedByUser = !video.paused;
+      if (pausedByUser) video.pause(); else video.play().catch(sync);
       sync();
     });
     video.addEventListener('play', sync);
     video.addEventListener('pause', sync);
-    video.addEventListener('volumechange', function () { sync(); if (wantSound && video.muted) armUnlock(); else if (!video.muted) removeUnlock(); });
+    video.addEventListener('volumechange', sync);
     sync();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.intersectionRatio >= 0.6 && !reduceMotion && video.paused) {
-            if (wantSound) playWithSound(); else video.play().catch(function () {});
+          if (e.intersectionRatio >= 0.6 && !reduceMotion && video.paused && !pausedByUser) {
+            video.play().catch(sync);
           } else if (e.intersectionRatio < 0.2 && !video.paused) {
             video.pause();
           }

@@ -40,7 +40,10 @@ def maps_url(query: str) -> str:
     return "https://www.google.com/maps/search/?api=1&query=" + quote(query, safe=".")
 
 
-WA = {key: wa_url(msg) for key, msg in SITE["whatsapp"]["messages"].items()}
+# A mensagem inicial identifica o local, nunca o motivo clínico da consulta.
+messages = SITE["whatsapp"]["messages"]
+WA = {key: wa_url(msg if key in {"praia_grande", "santos", "telemedicina", "bioimpedancia"} else messages["geral"])
+      for key, msg in messages.items()}
 MAPS = {key: maps_url(loc["maps_query"]) for key, loc in SITE["locations"].items()}
 F = SITE["faq"]
 L = SITE["locations"]
@@ -60,6 +63,17 @@ PAGES = [
         "og_title": "Dr. David Brito Jr: Endocrinologista e Nutrólogo em Santos e Praia Grande",
         "description": "Endocrinologista (RQE 130.471) e Nutrólogo (RQE 33.420) em Santos, Praia Grande e Telemedicina. Bioimpedância, obesidade, diabetes, tireoide e nutroterapia.",
         "faq": [F["diferenca"], F["convenio"], F["levar"], F["duracao"], F["telemedicina"], F["valor"], F["preparo"]],
+    },
+    {
+        "key": "aplicativo",
+        "template": "pages/aplicativo.j2",
+        "path": "nutroterapia-de-bolso/",
+        "nav": "Nutroterapia de Bolso",
+        "crumb": "Nutroterapia de Bolso",
+        "group": "atendimento",
+        "title": "Nutroterapia de Bolso | Dr. David Brito Jr",
+        "description": "Conheça o aplicativo do consultório: veja exemplos de refeições, substituições, organização da semana e acompanhamento das metas entre consultas.",
+        "faq": [],
     },
     {
         "key": "santos",
@@ -431,7 +445,7 @@ def node_person() -> dict:
         "description": "Médico com Registro de Qualificação de Especialista em Endocrinologia e Metabologia e em Nutrologia. Atende em Santos, Praia Grande e por telemedicina.",
         "url": f"{ORIGIN}/",
         "image": {"@type": "ImageObject", "url": PHOTO, "width": 900, "height": 865},
-        "sameAs": [D["instagram_url"]],
+        "sameAs": [D["instagram_url"], D["linkedin_url"]],
         "knowsLanguage": "pt-BR",
         "knowsAbout": [
             "Endocrinologia e Metabologia", "Nutrologia", "Obesidade", "Emagrecimento",
