@@ -32,7 +32,7 @@
       "nutrologia": "Olá! Vim pelo site e gostaria de agendar uma consulta de nutrologia e composição corporal.",
       "colesterol": "Olá! Vim pelo site e gostaria de agendar uma avaliação de colesterol, triglicerídeos ou gordura no fígado.",
       "menopausa": "Olá! Vim pelo site e gostaria de agendar uma avaliação sobre climatério e menopausa.",
-      "sop": "Olá! Vim pelo site e gostaria de agendar uma avaliação sobre síndrome dos ovários policísticos (SOP).",
+      "sop": "Olá! Vim pelo site e gostaria de agendar uma avaliação sobre síndrome ovariana metabólica poliendócrina (SOMP), antes chamada SOP.",
       "humor": "Olá! Vim pelo site e gostaria de agendar uma avaliação sobre alimentação, sono e bem-estar emocional."
     }
   },
@@ -132,7 +132,7 @@
   ],
   "more_topics": [
     ["menopausa-e-climaterio/", "Menopausa e climatério"],
-    ["sindrome-dos-ovarios-policisticos/", "Síndrome dos ovários policísticos (SOP)"]
+    ["sindrome-dos-ovarios-policisticos/", "Síndrome ovariana metabólica poliendócrina (SOMP)"]
   ],
   "curiosities": [
     {
